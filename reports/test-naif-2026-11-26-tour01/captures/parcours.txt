@@ -1,0 +1,24 @@
+01 / → /it/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /it/costi-partita-iva/
+03 même page, replis ouverts (« 03-it-costi-partita-iva-replis-… »)
+04 /it/prestazione-occasionale/
+04 même page, replis ouverts (« 04-it-prestazione-occasionale-replis-… »)
+05 /it/gestione-separata-inps/
+05 même page, replis ouverts (« 05-it-gestione-separata-inps-replis-… »)
+06 /it/ritenuta-d-acconto/
+06 même page, replis ouverts (« 06-it-ritenuta-d-acconto-replis-… »)
+07 /it/tasse-partita-iva/
+07 même page, replis ouverts (« 07-it-tasse-partita-iva-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /it/ (gestes : cliquer=[data-choix=1])
+08 même page, replis ouverts (« 08-it-1--replis-… »)
+09 /it/costi-partita-iva/ (gestes : taper=#outil-costi-ricavi=54000 · taper=#outil-costi-spese=9000)
+09 même page, replis ouverts (« 09-it-costi-partita-iva-54000-9000-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /it/prestazione-occasionale/ (gestes : taper=#outil-occasionale-ricevuta=800 · taper=#outil-occasionale-prima=4600)
+10 même page, replis ouverts (« 10-it-prestazione-occasionale-800-4600-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+11 /it/gestione-separata-inps/ (gestes : taper=#outil-gs-reddito=14000 · choisir=#outil-gs-altra=1)
+11 même page, replis ouverts (« 11-it-gestione-separata-inps-14000-1-replis-… »)

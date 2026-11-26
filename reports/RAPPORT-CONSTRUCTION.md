@@ -173,3 +173,36 @@ Suivi de `BRIEF-RELECTURE.md`. Rien n'a été lancé dans un navigateur. Plan de
 - Règles énoncées sans paramètre et non relues : délai de renvoi après un rejet SdI, visto di conformità, part-time du salarié public, cours particuliers des enseignants.
 - Montants à quatre chiffres affichés « 5000 € » (format `it-IT` de la trame) : à juger sur les captures.
 - Jamais vu dans un navigateur : en-tête à 1 024 px, menu mobile, contrastes.
+
+
+---
+
+# Phase de test (2026-11-26, nuit) : tour 01, NON VALIDÉ
+
+Suivi de `BRIEF-TEST.md`, puis consigne de l'éditeur : un seul tour, aucune correction après.
+
+## Avant le tour (commit b6a4fe4)
+- Correctif C de la factory porté par fusion trois voies (base : commit 27e6d4e de `banc-C/_trame`, qui s'est révélé égal aux fichiers du site pour 7 fichiers sur 11). Conflits résolus à la main dans `libelles-trame.ts` (ligne `it` gardée au « tu », `memoire` et `fond` repris), `mini-specs.ts` (`KINDS` sur `MINIS`), `MiniSim.tsx`, `kit.tsx` (prop `rappel` du site gardée).
+- `typescript` et `tsc --noEmit` dans `check:statique`. tsc a trouvé une faute : `astro.config.mjs` l. 17, `lastmod` en `Date` (passé en chaîne ISO, sitemap inchangé).
+- Test 26c (chaque champ part de `params.exemple`) : `mese` scindé en `meseOperazione`, `meseApertura`, `meseChiusura` ; le champ de la ricevuta occasionale s'appelle `ricevuta` (et non `compenso`, qui est la facture de Luca). Aucune valeur affichée n'a changé.
+- Montants groupés dès quatre chiffres (`useGrouping: 'always'` dans `src/lib/format.ts`) : « 5.000 € », « 3.360 € ». Aucune année touchée.
+- Mini split payment : la mention à écrire en facture est « scissione dei pagamenti » (l'article reste dans les sources ; `check-simulateurs` refusait « art. 17-ter » dans le résultat).
+- build, tsc, vitest (164 tests), `check:statique` : 0.
+
+## Navigateur (premier passage, sortie 0)
+check-layout 52 pages × 4 largeurs : 0 ; url-propre 0 ; premier-écran 0 sur 48 ; nombres 0 ; contraste 0 ; saisie 0. 103 captures, 0 erreur JS. Les trois cas tapés donnent les chiffres du plan de test (1.659,18 € ; 595,04 € ; 3.360 €).
+
+## Tour 01 (`reports/test-naif-2026-11-26-tour01`)
+| Testeur | Clarté | Facilité | Utilité |
+|---|---|---|---|
+| Giulia, 45 ans | 6 | 6 | 7 |
+| Matteo, 24 ans | 7 | 8 | 8 |
+| Franco, 61 ans | 7 | 7 | 8 |
+| Moyenne | 6,7 | 7,0 | 7,7 |
+
+`check-test-naif.py` : 1 défaut (moyenne Clarté 6,7 sous 7). 26 lignes de difficulté dans `synthese.md`, chacune avec sa décision ; rien n'a été corrigé après le tour (consigne).
+
+## À faire au prochain passage (dans l'ordre)
+1. Accueil : dire « combien et quand », et donner une entrée « Quanto mettere da parte ogni mese ».
+2. Accueil : « Prossima grande scadenza » affiche la première échéance de l'année, même passée (16 mars 2026 vu le 26 novembre).
+3. Résultats incomplets à l'endroit où on lit : IVA et ritenuta absentes de « Costi » ; bollo listé mais non déduit et alerte des 5.000 € sans suite sur « Prestazione occasionale » ; alerte « 12 mesi di pensione » montrée à un pensionné sur « Gestione separata ».
