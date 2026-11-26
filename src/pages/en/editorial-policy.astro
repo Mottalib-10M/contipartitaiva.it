@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy of Conti Partita IVA: sources and errors" description="Where the figures for Italian VAT numbers come from (INPS, withholding, stamp duty, F24), who answers for them, how often they are checked and what we do after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong value means paying too much, too little or too late. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every value, calculation and rule summed up on {SITE_NAMES[lang]}. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Official sources only</h2>
+    <ul>
+      <li><strong>The rules</strong> come from the Gazzetta Ufficiale and normattiva.it: VAT Decree 633/1972, Decree 600/1973, Law 190/2014, the consolidated codes on VAT (Legislative Decree 10/2026), income tax (117/2026) and payments (33/2025).</li>
+      <li><strong>Contribution rates, minimum and ceiling</strong> come from the yearly INPS circular. Each value is given with its link and the date it was read.</li>
+    </ul>
+    <p>No value comes from a forum, a blog or another calculator. A bill or draft is shown as such and never used in a calculation.</p>
+    <h2>No recommendation, no commission</h2><p>We recommend no accountant, bank or invoicing software, and no one has paid to be named here.</p>
+    <h2>Checks before publication</h2><p>Rates, thresholds and deadlines are covered by automated tests; an update that fails them is not published.</p>
+    <h2>Update schedule</h2><p>Values are reread at every turn of the year, when the INPS circular comes out, whenever the law changes and at least every {REVIEW_CYCLE_MONTHS} months.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source.</li><li>Fix the parameter file, add a test.</li><li>New date on the pages concerned.</li></ol>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'it';
+---
+<PageLayout title="Contatti di Conti Partita IVA: errori, metodo e widget" description="Scrivi all’editore di Conti Partita IVA per segnalare un valore cambiato, una regola riassunta male o una domanda sul metodo, oppure per inserire il calcolatore nel tuo sito." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contatti' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contatti</h1>
+    <p>Un solo indirizzo, letto ogni settimana: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Non siamo l’Agenzia delle Entrate, l’INPS né uno studio: le domande sulla tua dichiarazione o su una lettera ricevuta vanno all’Agenzia, all’INPS o al tuo commercialista.</p>
+    <h2>Segnalare un errore</h2>
+    <p>Indica il valore e il testo che è cambiato, oppure manda il link del calcolatore, che contiene solo i tuoi dati inseriti. Non mandare dichiarazioni, codici fiscali o certificati. La procedura è nella <a href={route('editorial', lang)}>politica editoriale</a>.</p>
+    <h2>Inserire il calcolatore</h2>
+    <p>Coworking, associazioni di freelance, gruppi di espatriati e blog possono inserire il calcolatore gratis: vedi <a href={route('widget', lang)}>Inserisci il calcolatore</a>.</p>
+    <h2>Editore</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} risponde dei contenuti di {SITE_NAMES[lang]}; i dettagli sono nelle <a href={route('terms', lang)}>note legali</a>. Aggiornato: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

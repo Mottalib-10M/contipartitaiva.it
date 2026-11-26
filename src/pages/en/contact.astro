@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Contact Conti Partita IVA: errors, method and embedding" description="Write to the publisher of Conti Partita IVA to report a value that has changed, a rule summed up wrongly or a method question, or to embed the calculator on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not the Revenue Agency, INPS or an accountancy firm: questions about your own return or a letter you received go to the Agenzia delle Entrate, INPS or your commercialista.</p>
+    <h2>Reporting an error</h2>
+    <p>Name the value and the text that has changed, or send the calculator link, which holds only your inputs. Please send no returns, tax codes or certificates. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>Embedding the calculator</h2>
+    <p>Coworking spaces, freelance associations, expat groups and blogs can embed the calculator for free: see <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; details in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

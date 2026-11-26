@@ -1,0 +1,85 @@
+{
+  "_lisezmoi": "Tous les paramètres légaux du site vivent ici, jamais en dur dans le code (RECETTE §4). Chaque valeur relue sur la source citée le 2026-11-26 ; `lettura` dit si la source a été lue en entier ou en extrait (rapport reports/RAPPORT-CONSTRUCTION.md). 2027 : seulement ce qui est adopté (testi unici IVA et imposte sui redditi applicables au 1/1/2027) ; la circulaire INPS 2027 paraîtra en février 2027.",
+  "year": 2026,
+  "retrieved_at": "2026-11-26",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-31",
+  "sources": {
+    "circInps8": { "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html", "label": { "it": "INPS, circolare 3 febbraio 2026 n. 8: aliquote, minimale e massimale della Gestione separata 2026", "en": "INPS circular No. 8 of 3 February 2026: separate scheme rates, minimum and ceiling for 2026" }, "published": "2026-02-03", "lettura": "entier (texte de la circulaire)" },
+    "l335": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1995-08-08;335", "label": { "it": "Legge 8 agosto 1995 n. 335, art. 2 commi 18, 26 e 29 (Gestione separata)", "en": "Law 335 of 8 August 1995, art. 2 (INPS separate scheme)" }, "published": "1995-08-16" },
+    "dl269": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2003-09-30;269", "label": { "it": "Decreto-legge 30 settembre 2003 n. 269, art. 44 comma 2 (lavoro autonomo occasionale oltre 5.000 euro)", "en": "Decree-Law 269 of 30 September 2003, art. 44(2) (occasional self-employment above €5,000)" }, "published": "2003-10-02" },
+    "l190": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190", "label": { "it": "Legge 23 dicembre 2014 n. 190, art. 1 commi 54-89 (regime forfetario), in vigore fino al 31 dicembre 2026", "en": "Law 190 of 23 December 2014, art. 1(54)-(89) (flat-rate scheme), in force until 31 December 2026" }, "published": "2014-12-29" },
+    "tuRedditi": { "url": "https://www.gazzettaufficiale.it/eli/id/2026/07/03/26G00131/sg", "label": { "it": "D.Lgs. 19 giugno 2026 n. 117, Testo unico delle imposte sui redditi (artt. 11, 232-243, allegato D), dal 1° gennaio 2027", "en": "Legislative Decree 117 of 19 June 2026, consolidated income tax code (arts. 11, 232-243, annex D), from 1 January 2027" }, "published": "2026-07-03" },
+    "tuIva": { "url": "https://www.gazzettaufficiale.it/eli/id/2026/01/30/26G00022/sg", "label": { "it": "D.Lgs. 19 gennaio 2026 n. 10, Testo unico IVA (artt. 34, 64, 65, 68, 72, 110, 111), dal 1° gennaio 2027", "en": "Legislative Decree 10 of 19 January 2026, consolidated VAT code (arts. 34, 64, 65, 68, 72, 110, 111), from 1 January 2027" }, "published": "2026-01-30" },
+    "tuVersamenti": { "url": "https://www.gazzettaufficiale.it/eli/id/2025/03/26/25G00044/sg", "label": { "it": "D.Lgs. 24 marzo 2025 n. 33, Testo unico versamenti e riscossione (artt. 3, 5, 8, 10, 38, 39, 72), dal 1° gennaio 2026", "en": "Legislative Decree 33 of 24 March 2025, consolidated code on payments and collection (arts. 3, 5, 8, 10, 38, 39, 72), from 1 January 2026" }, "published": "2025-03-26" },
+    "dpr633": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;633", "label": { "it": "D.P.R. 26 ottobre 1972 n. 633 (decreto IVA: artt. 16, 17, 17-ter, 21, 35)", "en": "Presidential Decree 633 of 26 October 1972 (VAT decree: arts. 16, 17, 17-ter, 21, 35)" }, "published": "1972-11-11" },
+    "dpr600": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600", "label": { "it": "D.P.R. 29 settembre 1973 n. 600, art. 25 (ritenuta sui compensi di lavoro autonomo)", "en": "Presidential Decree 600 of 29 September 1973, art. 25 (withholding on self-employed fees)" }, "published": "1973-10-16" },
+    "dpr642": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;642", "label": { "it": "D.P.R. 26 ottobre 1972 n. 642, tariffa allegato A art. 13 (bollo sulle fatture)", "en": "Presidential Decree 642 of 26 October 1972, tariff annex A art. 13 (stamp duty on invoices)" }, "published": "1972-11-11" },
+    "dpr435": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2001-12-07;435", "label": { "it": "D.P.R. 7 dicembre 2001 n. 435, art. 17 (termini di versamento di saldo e acconti)", "en": "Presidential Decree 435 of 7 December 2001, art. 17 (balance and instalment deadlines)" }, "published": "2001-12-18" },
+    "dpr322": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1998-07-22;322", "label": { "it": "D.P.R. 22 luglio 1998 n. 322, artt. 2 e 8 (termini delle dichiarazioni dei redditi e IVA)", "en": "Presidential Decree 322 of 22 July 1998, arts. 2 and 8 (income tax and VAT return deadlines)" }, "published": "1998-08-26" },
+    "dlgs127": { "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-05;127", "label": { "it": "D.Lgs. 5 agosto 2015 n. 127, art. 2 (memorizzazione e trasmissione telematica dei corrispettivi)", "en": "Legislative Decree 127 of 5 August 2015, art. 2 (electronic recording and transmission of takings)" }, "published": "2015-08-14" },
+    "ueSplit": { "url": "https://eur-lex.europa.eu/eli/dec_impl/2023/1552/oj/eng", "label": { "it": "Decisione di esecuzione (UE) 2023/1552 del Consiglio: autorizzazione dello split payment fino al 30 giugno 2026", "en": "Council Implementing Decision (EU) 2023/1552: split payment authorised until 30 June 2026" }, "published": "2023-07-25" },
+    "istatAteco": { "url": "https://www.istat.it/classificazione/ateco-2025/", "label": { "it": "ISTAT, classificazione ATECO 2025 (in uso dal 1° aprile 2025)", "en": "ISTAT, ATECO 2025 classification (in use since 1 April 2025)" } }
+  },
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3).",
+    "description": {
+      "it": "Esempio: Luca, consulente informatico in regime ordinario, iscritto alla Gestione separata, reddito 2025 di 48.000 €, fattura da 2.000 € a una società",
+      "en": "Example: Luca, an IT consultant under the ordinary regime, in the INPS separate scheme, 2025 income of €48,000, a €2,000 invoice to a company"
+    },
+    "valeurs": {
+      "reddito": 48000,
+      "ricavi": 62000,
+      "spese": 14000,
+      "compenso": 2000,
+      "rivalsa": 1,
+      "iva": 22,
+      "imposta": 11200,
+      "dataOperazione": 20,
+      "mese": 3,
+      "fattureSenzaIva": 6,
+      "occasionaleCompenso": 1500,
+      "occasionaleCumulo": 4200,
+      "dipendentePrecedente": 0
+    }
+  },
+  "anni": {
+    "2026": {
+      "gs": { "aliquotaSenzaCassa": 0.2607, "aliquotaAltraCopertura": 0.24, "aliquotaCollaboratori": 0.3503, "aliquotaCollaboratoriSenzaDiscoll": 0.3372, "aliquotaOccasionali": 0.3372, "massimale": 122295, "minimale": 18808, "quotaLavoratore": 0.3333333333, "sogliaOccasionale": 5000, "rivalsa": 0.04, "accontoQuota": 0.4, "pubblicato": true },
+      "irpef": { "scaglioni": [[28000, 0.23], [50000, 0.33], [null, 0.43]] },
+      "iva": { "ordinaria": 0.22, "ridotte": [0.10, 0.05, 0.04], "accontoDicembre": 0.88, "maggiorazioneTrimestrale": 0.01 },
+      "ritenuta": { "autonomo": 0.20, "nonResidenti": 0.30, "provvigioniBase": 0.5, "minimoEnti": 25.82 },
+      "bollo": { "importo": 2, "soglia": 77.47, "sogliaRinvio": 5000 },
+      "forfettario": { "sogliaRicavi": 85000, "sogliaUscita": 100000, "aliquota": 0.15, "aliquotaStartup": 0.05, "anniStartup": 5, "sogliaDipendente": 30000, "sogliaDipendenteDaVerificare": true, "sogliaDipendente2025": 35000 },
+      "acconti": { "quota": 1.0, "sogliaNessuno": 51.65, "sogliaPrimaRata": 103, "isa": [0.5, 0.5], "altri": [0.4, 0.6], "maggiorazioneDifferimento": 0.004, "interesseRateMensile": 0.0033 },
+      "termini": { "fattura": 12, "differitaGiorno": 15, "inizioAttivita": 30, "versamentoGiorno": 16, "viesTrimestri": 4 },
+      "compensazione": { "limiteAnnuo": 2000000 },
+      "splitPayment": { "autorizzatoFino": "2026-06-30", "prorogaDaVerificare": true },
+      "reverseChargeTemporanei": { "fino": "2026-12-31" }
+    },
+    "2027": {
+      "gs": { "aliquotaSenzaCassa": 0.2607, "aliquotaAltraCopertura": 0.24, "aliquotaCollaboratori": 0.3503, "aliquotaCollaboratoriSenzaDiscoll": 0.3372, "aliquotaOccasionali": 0.3372, "massimale": 122295, "minimale": 18808, "quotaLavoratore": 0.3333333333, "sogliaOccasionale": 5000, "rivalsa": 0.04, "accontoQuota": 0.4, "pubblicato": false },
+      "irpef": { "scaglioni": [[28000, 0.23], [50000, 0.33], [null, 0.43]] },
+      "iva": { "ordinaria": 0.22, "ridotte": [0.10, 0.05, 0.04], "accontoDicembre": 0.88, "maggiorazioneTrimestrale": 0.01 },
+      "ritenuta": { "autonomo": 0.20, "nonResidenti": 0.30, "provvigioniBase": 0.5, "minimoEnti": 25.82 },
+      "bollo": { "importo": 2, "soglia": 77.47, "sogliaRinvio": 5000 },
+      "forfettario": { "sogliaRicavi": 85000, "sogliaUscita": 100000, "aliquota": 0.15, "aliquotaStartup": 0.05, "anniStartup": 5, "sogliaDipendente": 30000, "sogliaDipendenteDaVerificare": false },
+      "acconti": { "quota": 1.0, "sogliaNessuno": 51.65, "sogliaPrimaRata": 103, "isa": [0.5, 0.5], "altri": [0.4, 0.6], "maggiorazioneDifferimento": 0.004, "interesseRateMensile": 0.0033 },
+      "termini": { "fattura": 12, "differitaGiorno": 15, "inizioAttivita": 30, "versamentoGiorno": 16, "viesTrimestri": 4 },
+      "compensazione": { "limiteAnnuo": 2000000 },
+      "splitPayment": { "autorizzatoFino": "2026-06-30", "prorogaDaVerificare": true },
+      "reverseChargeTemporanei": { "fino": "2026-12-31" }
+    }
+  },
+  "coefficienti": [
+    { "gruppo": 1, "it": "Industrie alimentari e delle bevande", "en": "Food and drink manufacturing", "codici": "10-11", "coeff": 0.40, "da": [["10", "11.99"]] },
+    { "gruppo": 2, "it": "Commercio all'ingrosso e al dettaglio", "en": "Wholesale and retail trade", "codici": "45, 46.2-46.9, 47.1-47.7, 47.9", "coeff": 0.40, "da": [["45", "45.99"], ["46.2", "46.99"], ["47.1", "47.79"], ["47.9", "47.99"]] },
+    { "gruppo": 3, "it": "Commercio ambulante di prodotti alimentari e bevande", "en": "Street trading of food and drink", "codici": "47.81", "coeff": 0.40, "da": [["47.81", "47.81"]] },
+    { "gruppo": 4, "it": "Commercio ambulante di altri prodotti", "en": "Street trading of other goods", "codici": "47.82-47.89", "coeff": 0.54, "da": [["47.82", "47.89"]] },
+    { "gruppo": 5, "it": "Costruzioni e attività immobiliari", "en": "Construction and real estate", "codici": "41-43, 68", "coeff": 0.86, "da": [["41", "43.99"], ["68", "68.99"]] },
+    { "gruppo": 6, "it": "Intermediari del commercio", "en": "Commercial agents and brokers", "codici": "46.1", "coeff": 0.62, "da": [["46.1", "46.19"]] },
+    { "gruppo": 7, "it": "Alloggio e ristorazione", "en": "Accommodation and food service", "codici": "55-56", "coeff": 0.40, "da": [["55", "56.99"]] },
+    { "gruppo": 8, "it": "Attività professionali, scientifiche, tecniche, sanitarie, di istruzione, servizi finanziari e assicurativi", "en": "Professional, scientific, technical, health, education, financial and insurance services", "codici": "64-66, 69-75, 85, 86-88", "coeff": 0.78, "da": [["64", "66.99"], ["69", "75.99"], ["85", "85.99"], ["86", "88.99"]] },
+    { "gruppo": 9, "it": "Altre attività economiche", "en": "Other economic activities", "codici": "tutti gli altri codici", "coeff": 0.67, "da": [] }
+  ]
+}

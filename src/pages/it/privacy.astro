@@ -1,0 +1,46 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'it';
+const title = `Informativa privacy – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Misurazione del pubblico con Google Analytics senza pubblicità; dati inseriti solo nel tuo browser; log dell’hosting; i tuoi diritti e l’autorità di controllo.' : 'Dati inseriti solo nel tuo browser, nessun cookie, log dell’hosting: i trattamenti del sito, i tuoi diritti e l’autorità di controllo a cui rivolgerti.';
+---
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Privacy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Informativa privacy</h1>
+    <p>Questa pagina descrive il trattamento dei dati personali legato all’uso di {SITE_URL}, ai sensi degli articoli da 12 a 14 del Regolamento (UE) 2016/679 (GDPR).</p>
+    <h2>1. Titolare</h2>
+    <LegalIdentity lang={lang} />
+    <p>Per qualsiasi domanda sui tuoi dati: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Non è stato nominato un responsabile della protezione dei dati, perché le condizioni dell’art. 37 GDPR non ricorrono.</p>
+    <h2>2. Ciò che scrivi resta nel tuo browser</h2>
+    <p>I calcoli del sito avvengono nel tuo browser. Importi, date e circostanze che inserisci <strong>non vengono inviati a nessun server</strong>, non sono salvati e non sono collegati a un identificativo. Il sito non chiede account, nome o email. Un link di condivisione contiene i tuoi dati nell’indirizzo della pagina: invialo solo a chi scegli tu.</p>
+    <h2>3. Trattamenti effettuati</h2>
+    <h3>Log di accesso dell’hosting</h3>
+    <p>Per ogni richiesta l’hosting registra indirizzo IP, data e ora, pagina richiesta, browser e pagina di provenienza. Finalità: sicurezza del servizio e diagnosi dei guasti. Base giuridica: legittimo interesse dell’editore (art. 6, par. 1, lett. f GDPR). Conservazione: secondo la politica dell’hosting.</p>
+    {GA4_ID ? (<>
+    <h3>Misurazione del pubblico con Google Analytics</h3>
+    <p>Il sito usa Google Analytics 4 per contare le visite: pagine viste, provenienza, durata, tipo di dispositivo e browser, paese e città approssimativi, con due cookie (<code>_ga</code> e <code>_ga_{GA4_ID.replace('G-', '')}</code>) di durata massima 13 mesi. L’IP è anonimizzato; l’indirizzo della pagina viene inviato senza parametri, quindi senza i dati di un link condiviso. Nessuna pubblicità né condivisione con inserzionisti. Base giuridica: legittimo interesse (art. 6, par. 1, lett. f GDPR). Fornitore: Google Ireland Limited, Gordon House, Barrow Street, Dublino 4, Irlanda. Conservazione presso Google: 14 mesi.</p>
+    </>) : (<>
+    <h3>Nessuna misurazione del pubblico</h3>
+    <p>Il sito non imposta cookie e non usa strumenti di statistica o pubblicità.</p>
+    </>)}
+    {CLARITY_ID && (<>
+    <h3>Controllo tecnico con Microsoft Clarity, senza cookie</h3>
+    <p>Per individuare errori e pagine lente il sito usa Microsoft Clarity in modalità senza cookie, con testo e dati inseriti mascherati. Base giuridica: legittimo interesse. Fornitore: Microsoft Ireland Operations Limited, Dublino 18, Irlanda.</p>
+    </>)}
+    <h3>Messaggi che ci invii</h3>
+    <p>Se scrivi all’indirizzo di contatto, conserviamo email e messaggio per il tempo necessario a rispondere ed eventualmente correggere un errore, poi li cancelliamo al più tardi tre anni dopo l’ultimo scambio. Base giuridica: legittimo interesse.</p>
+    <h2>4. Destinatari</h2>
+    <p>Nessun dato viene venduto, affittato o ceduto. L’accesso è limitato all’hosting{GA4_ID && ', a Google Ireland Limited per Google Analytics'}{CLARITY_ID && ', a Microsoft Ireland Operations Limited per Clarity'}, quali responsabili del trattamento (art. 28 GDPR).</p>
+    <h2>5. Trasferimenti fuori dall’Unione europea</h2>
+    <p>I log dell’hosting possono essere trattati negli Stati Uniti, sulla base dell’EU–U.S. Data Privacy Framework e delle clausole contrattuali tipo della Commissione europea.</p>
+    <h2>6. I tuoi diritti</h2>
+    <p>Hai i diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità previsti dagli articoli da 15 a 22 GDPR. Scrivi a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; rispondiamo entro un mese. Senza account utente, di solito non abbiamo dati che ti identificano e te lo diremo.</p>
+    <p>Puoi presentare reclamo all’autorità di controllo: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>), oppure al Garante per la protezione dei dati personali in Italia.</p>
+    <h2>7. Nessuna decisione automatizzata</h2>
+    <p>Un risultato di calcolo è una stima prodotta su tua richiesta, con i tuoi dati, nel tuo browser. Non ha effetti giuridici e non è una decisione automatizzata ai sensi dell’art. 22 GDPR. Non c’è profilazione.</p>
+    <p>Vedi anche la pagina <a href={route('cookies', lang)}>cookie</a>. Ultimo aggiornamento: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

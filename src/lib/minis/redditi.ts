@@ -1,0 +1,24 @@
+import { calendarioRedditi, piano } from '../engine';
+import { T, eur, pct, data, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+/** Modello Redditi PF : calendrier et rates du solde. */
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Le date del tuo modello Redditi', 'Your Redditi return dates'),
+  cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  exemple: (v) => T(l, `Esempio: ${eur(v.importo, l)} tra saldo e primo acconto nel ${v.anno}`, `Example: ${eur(v.importo, l)} of balance and first instalment in ${v.anno}`),
+  inputs: [
+    { id: 'importo', label: T(l, 'Saldo + primo acconto da versare a giugno', 'Balance + first instalment due in June'), def: 5000, unit: '€', max: 100000000 },
+    { id: 'rate', label: T(l, 'In quante rate?', 'How many instalments?'), def: 1, max: 7 },
+    { id: 'anno', label: T(l, 'Anno in cui presenti la dichiarazione', 'Year you file the return'), def: 2026, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
+  ],
+  run: (v) => {
+    const a = v.anno === 2027 ? 2027 : 2026;
+    const c = calendarioRedditi(a);
+    const p = piano(v.importo, v.rate, c.saldo, a);
+    return {
+      head: [T(l, 'Saldo e primo acconto', 'Balance and first instalment'), data(c.saldo, l)],
+      rows: [[T(l, `Oppure entro il ${data(c.saldoMaggiorato, l)}`, `Or by ${data(c.saldoMaggiorato, l)}`), T(l, `+${pct(c.maggiorazione, l, 2)}`, `+${pct(c.maggiorazione, l, 2)}`)], [T(l, 'Invio telematico', 'Online filing'), data(c.invio, l)], [T(l, 'Secondo acconto', 'Second instalment'), data(c.secondoAcconto, l)], [T(l, `${p.length} rate, ultima il ${data(p[p.length - 1].data, l)}`, `${p.length} instalments, last on ${data(p[p.length - 1].data, l)}`), eur(p.reduce((s, x) => s + x.totale, 0), l)]],
+      sources: T(l, 'D.P.R. 435/2001 art. 17; D.P.R. 322/1998 art. 2; TU versamenti art. 10.', 'Decree 435/2001 art. 17; Decree 322/1998 art. 2; Legislative Decree 33/2025 art. 10.'),
+    };
+  },
+});

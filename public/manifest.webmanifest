@@ -1,0 +1,21 @@
+{
+ "name": "Conti Partita IVA",
+ "short_name": "Conti Partita IVA",
+ "description": "I conti della partita IVA, fatti per te: contributi Gestione separata, ritenuta d'acconto, bollo, fattura differita, F24, split payment, acconti. Con la legge citata, senza registrazione.",
+ "start_url": "/it/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0B5D3B",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

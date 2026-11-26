@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine';
+const lang = 'en';
+---
+<PageLayout title="Conti Partita IVA: who is behind these freelance calculators" description="Who publishes Conti Partita IVA, where our Italian VAT number figures come from (Gazzetta Ufficiale, INPS, Revenue Agency), what we are not, reporting errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Conti Partita IVA</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Conti Partita IVA is published by {AUTHOR_NAME}, an independent publisher based in France. It answers the questions a self-employed person with an Italian VAT number (partita IVA) meets every month: how much goes to INPS, how much the client withholds, what stamp duty is due and by when, which code goes on the F24.</p>
+    <h2>Why this site exists</h2>
+    <p>The answers are spread across the VAT decree, the assessment decree, Law 190/2014, the new consolidated codes on VAT, income tax and payments, and the yearly INPS circulars. Most pages online explain the rule and stop there; we turn it into an amount or a date, and show where it comes from.</p>
+    <h2>Where the figures come from</h2>
+    <p>Every value comes from the Gazzetta Ufficiale, normattiva.it, INPS circulars or the European Union’s official journal, read on {displayDate(P.retrieved_at, 'en-GB')} and cited on every page. We apply the 2026 rules in force; for 2027 we only use what has been adopted. The calculation is set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not the Revenue Agency, not INPS and not an accountancy firm: it files no returns and gives no individual advice. For your own case, ask the Agenzia delle Entrate, INPS or a commercialista.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. We take no commission, use no affiliate links and refer no one. The calculation runs in your browser: nothing you type is sent.</p>
+    <h2>Why in English too</h2><p>Every page exists in English for people who have moved to Italy and meet terms like partita IVA, ritenuta d’acconto or F24 for the first time.</p>
+    <h2>Write to us</h2><p>A value has changed or a rule is summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'it';
+---
+<PageLayout title="Note legali di Conti Partita IVA: editore, hosting e uso" description="Note legali di Conti Partita IVA: editore, hosting, scopo del sito, fonti ufficiali usate (Gazzetta Ufficiale, INPS), nessuna consulenza fiscale e limiti di responsabilità." lang={lang} noindex={true} breadcrumbs={[{ label: 'Note legali' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Note legali</h1>
+    <p>Informazioni sull’editore ai sensi dell’articolo 6 della legge francese n. 2004-575 (LCEN), poiché l’editore ha sede in Francia, e dell’articolo 7 del d.lgs. 70/2003.</p>
+    <h2>Editore</h2>
+    <LegalIdentity lang={lang} />
+    <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <p>Direttore della pubblicazione: {AUTHOR_NAME}, indirizzo sopra indicato, per i contenuti di {SITE_URL}.</p>
+    <h2>Hosting</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>Scopo del sito, nessuna consulenza fiscale</h2>
+    <p>Il sito calcola gratuitamente, con i dati inseriti dal visitatore, importi e scadenze legati alla partita IVA in Italia: contributi INPS, ritenute, bollo, IVA, acconti e date. I risultati sono calcoli basati sulle norme pubblicate in Gazzetta Ufficiale e sulle circolari INPS; non sono consulenza fiscale e non sostituiscono un commercialista né le informazioni dell’Agenzia delle Entrate o dell’INPS. {SITE_NAMES[lang]} non è un ufficio pubblico, non invia dichiarazioni e non prende commissioni.</p>
+    <h2>Dati riutilizzati</h2>
+    <p>Testi pubblicati in Gazzetta Ufficiale e su normattiva.it (d.P.R. 633/1972, d.P.R. 600/1973, legge 190/2014, testi unici IVA, imposte sui redditi e versamenti), circolari INPS, decisioni dell’Unione europea. Ogni valore è citato con il link e la data di lettura.</p>
+    <h2>Limiti di responsabilità</h2>
+    <p>I dati sono verificati con cura, senza garanzia di assenza di errori o di disponibilità continua. L’editore non risponde di decisioni prese solo sulla base di un importo o di una data mostrati qui. Le pagine collegate sono responsabilità dei loro titolari. Gli errori si segnalano dalla pagina <a href={route('contact', lang)}>contatti</a>.</p>
+    <h2>Proprietà intellettuale</h2>
+    <p>Testi, grafica e codice sono protetti e restano dell’editore; le brevi citazioni sono ammesse con link alla pagina originale.</p>
+    <h2>Inserire il calcolatore</h2><p>Il calcolatore si può inserire gratis con un iframe, lasciando visibile il link: vedi la <a href={route('widget', lang)}>pagina widget</a>.</p>
+    <h2>Dati personali e cookie</h2>
+    {GA4_ID ? (<p>Ciò che scrivi nei calcolatori resta nel tuo browser. Il sito usa i cookie di misurazione di Google Analytics, senza pubblicità{CLARITY_ID && '; la stabilità è controllata con Microsoft Clarity, senza cookie'}. Dettagli: <a href={route('privacy', lang)}>privacy</a> e <a href={route('cookies', lang)}>cookie</a>.</p>) : (<p>Ciò che scrivi nei calcolatori resta nel tuo browser e il sito non imposta cookie{CLARITY_ID && '; la stabilità è controllata con Microsoft Clarity, senza cookie'}. Dettagli: <a href={route('privacy', lang)}>privacy</a>.</p>)}
+    <h2>Segnalazioni</h2><p>Contenuti illeciti: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, indicando l’indirizzo della pagina e il motivo.</p>
+    <p>Aggiornamento: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

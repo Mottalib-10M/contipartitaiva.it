@@ -1,0 +1,20 @@
+{
+ "accent": "#0B5D3B",
+ "symbol": "CP",
+ "variants": [
+  {
+   "file": "og-it.png",
+   "title": "Partita IVA 2026\ncontributi, fatture e scadenze",
+   "subtitle": "Gestione separata · Ritenuta · Bollo · F24 · Split payment · Acconti",
+   "badge": "Dalla legge, con i valori 2026",
+   "brand": "Conti Partita IVA"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Italian VAT number 2026\ncontributions, invoices, deadlines",
+   "subtitle": "INPS scheme · Withholding · Stamp duty · F24 · Split payment",
+   "badge": "From the statutes, 2026 values",
+   "brand": "Conti Partita IVA"
+  }
+ ]
+}

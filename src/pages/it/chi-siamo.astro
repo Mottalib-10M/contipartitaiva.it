@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine';
+const lang = 'it';
+---
+<PageLayout title="Conti Partita IVA: chi c’è dietro questi calcolatori fiscali" description="Chi pubblica Conti Partita IVA, da dove vengono le cifre (Gazzetta Ufficiale, INPS, Agenzia delle Entrate), cosa non siamo e come segnalare un errore." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Chi siamo', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Chi siamo' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Chi siamo</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Conti Partita IVA è pubblicato da {AUTHOR_NAME}, editore indipendente con sede in Francia. Risponde alle domande che chi ha la partita IVA si fa ogni mese: quanto va all’INPS, quanto trattiene il cliente, quanto bollo pagare e quando, quale codice scrivere nell’F24.</p>
+    <h2>Perché esiste questo sito</h2>
+    <p>Le risposte sono sparse tra il decreto IVA, il decreto sull’accertamento, la legge 190 del 2014, i nuovi testi unici di IVA, imposte sui redditi e versamenti, e le circolari annuali dell’INPS. Quasi tutte le pagine spiegano la regola e si fermano lì; noi la trasformiamo in un importo o in una data e diciamo da dove viene.</p>
+    <h2>Da dove vengono le cifre</h2>
+    <p>Ogni valore viene dalla Gazzetta Ufficiale, da normattiva.it, dalle circolari INPS o dalla Gazzetta dell’Unione europea, letto il {displayDate(P.retrieved_at, 'it-IT')} e citato in ogni pagina. Applichiamo le regole 2026 in vigore; per il 2027 usiamo solo ciò che è già legge. Il calcolo è spiegato in <a href={route('method', lang)}>metodo e fonti</a>.</p>
+    <h2>Cosa non siamo</h2>
+    <p>{AUTHOR_NAME} non è l’Agenzia delle Entrate, non è l’INPS e non è uno studio di commercialisti: non invia dichiarazioni e non dà consulenza sul singolo caso. Per la tua situazione rivolgiti all’Agenzia, all’INPS o a un commercialista.</p>
+    <h2>Finanziamento e dati</h2><p>Il sito è gratuito e senza registrazione. Non prendiamo commissioni, non usiamo link di affiliazione e non indirizziamo a nessuno. Il calcolo avviene nel tuo browser: ciò che scrivi non viene inviato.</p>
+    <h2>Perché anche in inglese</h2><p>Ogni pagina esiste anche in inglese, per chi si è trasferito in Italia e incontra per la prima volta parole come ritenuta d’acconto o F24.</p>
+    <h2>Scrivici</h2><p>Un valore è cambiato o una regola è riassunta male: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vedi anche la <a href={route('editorial', lang)}>politica editoriale</a> e le <a href={route('terms', lang)}>note legali</a>.</p>
+    <p class="text-sm text-navy-700">Valori letti il <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'it-IT')}</time>.</p>
+  </div>
+</PageLayout>

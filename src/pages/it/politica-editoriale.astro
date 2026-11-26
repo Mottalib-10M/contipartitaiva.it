@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'it';
+---
+<PageLayout title="Politica editoriale di Conti Partita IVA: fonti ed errori" description="Da dove vengono le cifre per la partita IVA (INPS, ritenuta, bollo, F24), chi ne risponde, ogni quanto vengono verificate e cosa facciamo quando troviamo un errore." lang={lang} noindex={true} breadcrumbs={[{ label: 'Politica editoriale' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Politica editoriale e correzioni</h1>
+    <p>Un valore sbagliato significa pagare troppo, troppo poco o in ritardo. Ecco da dove vengono le nostre cifre e cosa facciamo quando una è sbagliata.</p>
+    <h2>Responsabilità</h2><p>{AUTHOR_NAME} risponde di ogni valore, calcolo e regola riassunta su {SITE_NAMES[lang]}. Una cifra che non corrisponde alla fonte si segnala a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Solo fonti ufficiali</h2>
+    <ul>
+      <li><strong>Le regole</strong> vengono dalla Gazzetta Ufficiale e da normattiva.it: d.P.R. 633/1972, d.P.R. 600/1973, legge 190/2014, testi unici IVA (d.lgs. 10/2026), imposte sui redditi (d.lgs. 117/2026) e versamenti (d.lgs. 33/2025).</li>
+      <li><strong>Aliquote, minimale e massimale INPS</strong> vengono dalla circolare annuale dell’INPS. Ogni valore è indicato con il link e la data di lettura.</li>
+    </ul>
+    <p>Nessun valore viene da un forum, un blog o un altro calcolatore. Un disegno di legge resta tale e non entra mai in un calcolo.</p>
+    <h2>Nessuna raccomandazione, nessuna commissione</h2><p>Non consigliamo commercialisti, banche o software di fatturazione, e nessuno ha pagato per essere citato.</p>
+    <h2>Controlli prima della pubblicazione</h2><p>Aliquote, soglie e scadenze sono coperte da test automatici; un aggiornamento che non li supera non viene pubblicato.</p>
+    <h2>Aggiornamenti</h2><p>I valori si rileggono a ogni cambio d’anno, all’uscita della circolare INPS, a ogni modifica di legge e almeno ogni {REVIEW_CYCLE_MONTHS} mesi.</p>
+    <h2>Gestione degli errori</h2>
+    <ol><li>Verifica sulla fonte.</li><li>Correzione del file dei parametri e nuovo test.</li><li>Nuova data sulle pagine interessate.</li></ol>
+    <p>Vedi anche <a href={route('method', lang)}>metodo e fonti</a>. Versione: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>
