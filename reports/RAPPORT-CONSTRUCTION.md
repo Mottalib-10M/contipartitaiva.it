@@ -98,3 +98,78 @@ Lus en extrait, de mémoire ou pas vérifiés :
 - `check-seo.py` et `check-motcle.py` reconnaissent `/metodo/` comme page de service, mais pas `/metodo-e-fonti/` : le slug a été changé en `metodo`.
 - `typo-nbsp` exige « 22% » en italien (format Intl), alors que les libellés écrits à la main avaient « 22 % ».
 - L'icône est le drapeau plein cadre avec « CP » (`public/favicon.svg`), copiée dans `_trame/icones-propres/contipartitaiva.it.svg`. La ligne du site est présente dans `icones-drapeau.txt` (l. 335).
+
+
+---
+
+# Relecture avant test (2026-11-26, soir)
+
+Suivi de `BRIEF-RELECTURE.md`. Rien n'a été lancé dans un navigateur. Plan de test : `reports/PLAN-TEST.md`.
+
+## Contrôles après relecture
+- `npm run build` : OK, 68 pages.
+- `npx vitest run` : 155 tests verts (1 test ajouté : valeurs relues sur la source).
+- `npm run check:statique` : sortie 0 (check-code 0, snippets 52/52, seo 0, sources 20 dont 0 morte, simulateurs 0 défaut, hreflang 0, portefeuille 0 lien et 0 copie, motcle 0/48).
+
+## Confirmé sur la source (lu le 2026-11-26)
+| Point | Valeur | Source lue |
+|---|---|---|
+| 1. Salaire max. du forfettario 2025 et 2026 | 35 000 € | L. 207/2024 art. 1 c. 12, normattiva : « Per gli anni 2025 e 2026, il limite […] è elevato a 35.000 euro » |
+| 4. Redditi PF 2026 | dépôt du 15 avril au 2 novembre 2026 ; solde 30 juin ou 30 juillet + 0,40 % ; 2e acompte 30 novembre | Agenzia, page « quando e come presentare » et instructions fasc. 1 §7 (PDF du 28/5/2026) ; DPR 322/1998 art. 2 ; DPR 435/2001 art. 17 |
+| 3. Acomptes | rien sous 52 € (51,65) ; 40/60, 50/50 pour les ISA ; une seule fois si la 1re rate « non supera euro 103 » | DPR 435/2001 art. 17 c. 3 ; instructions rigo RN62 |
+| 6. Bollo | 2 € au-delà de 77,47 € ; 31 mai, 30 sept., 30 nov., 28 février ; report sous 5 000 € ; codes 2521 à 2524 | Guide de l'Agenzia « L'imposta di bollo sulle fatture elettroniche », juin 2026 ; DL 124/2019 art. 17 c. 1-bis |
+| 8. Codes F24 | 4001, 4033, 4034, 1792, 1790, 1791, 1668 (intérêts) ; 1040 ; 6099 | Instructions Redditi PF 2026 §7 ; fiches Agenzia « come e quando si versa » (ritenute, IVA annuale) |
+| 9. Rivalsa 4 % dans la base de la retenue | oui ; contribution de caisse professionnelle exclue | Fiche Agenzia « importi su cui si applica la ritenuta » |
+| 9. Retenue 20 % sur l'occasionnel | « ancorché non esercitate abitualmente » ; article en vigueur en 2026 | DPR 600/1973 art. 25, normattiva |
+| 12. Codes nature | N2.1, N6.3, N6.5, N6.6, N6.7 | Guide de l'Agenzia « compilazione FE ed esterometro » v. 1.10 |
+| 12. Reverse charge téléphones, tablettes | jusqu'au 31/12/2026 | DPR 633/1972 art. 17 c. 8, texte en vigueur |
+| 13. Copropriété sostituto ; 12 jours ; codes 0000000 / XXXXXXX ; 90 jours | confirmés | DPR 600/1973 art. 23 ; guides de l'Agenzia ; DPR 322/1998 art. 2 c. 7 |
+| IRPEF 2026 | 23 / 33 / 43 % | TUIR art. 11, texte en vigueur du 1/1 au 31/12/2026 |
+| TVA annuelle | 1er février au 30 avril ; solde 16 mars ; +0,40 % par mois si reporté ; rates 0,33 %/mois | DPR 322/1998 art. 8 ; fiche Agenzia « IVA versamento annuale » |
+
+## Corrigé selon la source
+1. **Plafond de salaire du forfettario 2026** : 35 000 € (et non 30 000 €). 2027 reste à 30 000 € (TU), sauf nouvelle prorogation. Drapeau `sogliaDipendenteDaVerificare` retiré ; page et mini réécrits ; l'année est maintenant un champ visible du mini.
+2. **Split payment** : prorogé jusqu'au **30 juin 2029** par la décision d'exécution (UE) 2026/1728 du 10 juillet 2026 (lue sur EUR-Lex). Drapeau `prorogaDaVerificare` retiré, page réécrite. Les sociétés cotées sont sorties du champ (lettre d) de l'art. 17-ter c. 1-bis supprimée par le DL 84/2025) : phrase corrigée.
+3. **Texte unique des versements (D.Lgs. 33/2025)** : il s'applique au **1er janvier 2027**, pas 2026 (art. 243 dans sa rédaction en vigueur sur normattiva : « a decorrere dal ((1° gennaio 2027)) »). Corrigé dans l'accueil, la page méthode, 8 pages et le libellé de la source.
+4. **Intérêts des mensualités** : 4 % par an, soit **0,18 %** sur la 2e rate quand la 1re est au 30 juin (ou au 30 juillet), puis +0,33 % par mois (0,51 ; 0,84 ; 1,17 ; 1,50 ; 1,83). Le moteur appliquait 0,33 % dès la 2e rate. La rate d'août tombe le **20 août**, pas le 16 (aussi pour la retenue code 1040).
+5. **Acomptes** : rate unique si la 1re rate « ne dépasse pas » 103 € (≤), et non « est inférieure à ». Arbitrage : on garde la règle de la loi (1re rate ≤ 103 €) ; les instructions disent la même chose en total (257,52 €) pour le 40/60.
+6. **Bollo** : report si le montant est « inférieur à » 5 000 € (strict).
+7. **Jour férié** : le 4 octobre est férié depuis 2026 (L. 260/1949 art. 2 en vigueur) : ajouté au calendrier.
+8. **Retenue, base** : les frais refacturés analytiquement avec justificatifs ne sont plus un revenu depuis 2025 (TUIR art. 54 c. 2 lett. b et c. 2-bis) ; la page disait qu'ils entraient dans la base.
+9. **F24 de celui qui n'a pas de partita IVA** : avec compensation, seuls les services de l'Agenzia (la FAQ autorisait encore la banque en ligne).
+10. **Code ATECO 62.01** : groupe « altre attività economiche » (67 %), et non « attività professionali ».
+11. **Solde TVA annuel** : 10 rates au plus (le champ plafonnait à 9) ; le code 6099 prend l'année de la TVA.
+
+## Retiré de l'écran
+- **Acompte de la Gestione separata** (« deux acomptes de 40 % ») et les montants d'acompte de Luca : règle non lue sur une source INPS ; la page renvoie au quadro RR. Paramètre `accontoQuota` supprimé.
+- **Seuil ISA de 5 164 569 €** (aide du champ des acomptes) : non lu, retiré.
+- **« Un particulier n'a aucune obligation envers l'INPS »** (occasionnel au-delà de 5 000 €) : non lu, remplacé par un renvoi à l'INPS.
+- **« Autorisation européenne à durée limitée »** pour le reverse charge des téléphones : remplacé par « règle à durée limitée ».
+- Les mentions « lu en extrait », « pas encore relu », « à vérifier » visibles à l'écran (7 pages et la page méthode).
+
+## Défauts trouvés à la lecture du HTML, corrigés
+- 11 chapeaux avec deux deux-points (« Tasse partita IVA: inserisci …: il calcolatore … ») : une seule phrase.
+- Mini ATECO : le grand chiffre était « Gruppo dell'allegato 9 » ; c'est maintenant le coefficient (67 %).
+- « 1 rate, ultima il … » : « In un'unica soluzione ».
+- Exemple du mini F24 : « saldo irpef » en minuscules.
+- Sigles sans explication : SdI, DDT, PA, DIS-COLL, ISCRO, Erario.
+- Lien de langue : `LANG_NAME` contenait encore `es: 'Español'` (le lien vers l'italien affichait « it »).
+- 9 montants ou taux écrits en dur dans les minis passés aux paramètres.
+- Phrase « stipendio netto » de l'accueil retirée (aucun contenu salaire net sur le site).
+
+## Charte et fichiers de `public/`
+- La charte est déjà italienne (§10.5) : en-tête et héros verts `#0B5D3B`, filet et bord de carte rouges `#CE2B37`, pied sombre. Aucun reste rouge-jaune ni « Modelos Autónomo » dans `src/` ou `dist/`. Seul reste : `LANG_NAME` (corrigé).
+- `public/CNAME` contient bien `contipartitaiva.it` : gardé (lu par `check-sources`, `check-regles`, `check-deploiement`).
+- `BingSiteAuth.xml` et `google974422056b789dc0.html` sont identiques à ceux de modelosautonomo.com : ce sont les fichiers du compte du portefeuille, exigés tels quels par `scripts/check-deploiement.sh` (l. 62). **Gardés, non retirés** : à décider par l'éditeur.
+- La clé IndexNow `a3ca…` est propre à ce site (égale à `INDEXNOW_KEY`).
+
+## Reste à relire par un humain
+- **Circulaire INPS 8/2026** : taux, minimal 18 808 €, plafond 122 295 €. La page d'actualité INPS confirme le numéro et la date, pas les chiffres. Les taux 26,07 % et 24 % sont confirmés pour 2025 par les instructions Redditi.
+- **D.Lgs. 117/2026 et 10/2026** (textes uniques 2027) : non relus ici.
+- **Acomptes des contribuables ISA entre 207 et 257 € d'impôt** : le site suit la loi (deux rates), les instructions donnent 257,52 € sans distinguer.
+- **Frais refacturés et retenue** : la fiche de l'Agenzia en ligne dit encore qu'ils entrent dans la base ; le site suit le TUIR en vigueur.
+- **Prorogation du reverse charge** (téléphones, tablettes) après le 31/12/2026 : à revoir en janvier 2027.
+- **Loi de finances 2027** : plafond de salaire du forfettario 2027.
+- Règles énoncées sans paramètre et non relues : délai de renvoi après un rejet SdI, visto di conformità, part-time du salarié public, cours particuliers des enseignants.
+- Montants à quatre chiffres affichés « 5000 € » (format `it-IT` de la trame) : à juger sur les captures.
+- Jamais vu dans un navigateur : en-tête à 1 024 px, menu mobile, contrastes.

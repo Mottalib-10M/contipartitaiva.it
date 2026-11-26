@@ -13,7 +13,7 @@ export default defineGuide({
   mini: 'dipendente',
   tool: 'mini',
   related: ['partita-iva', 'aprire-partita-iva', 'gestione-separata-inps'],
-  sources: ['l190', 'tuRedditi', 'circInps8'],
+  sources: ['l190', 'l207', 'tuRedditi', 'circInps8'],
   it: {
     slug: 'partita-iva-e-lavoro-dipendente',
     nav: 'Partita IVA e dipendente',
@@ -21,22 +21,21 @@ export default defineGuide({
     title: 'Partita IVA e lavoro dipendente 2026: si può e a che prezzo',
     description: 'Partita IVA e lavoro dipendente nel 2026: quando puoi aprirla, soglia dello stipendio per il forfettario, divieto verso l’ex datore e caso del pubblico.',
     h1: 'Partita IVA e lavoro dipendente: puoi averle insieme?',
-    intro: 'Partita IVA e lavoro dipendente: indica lo stipendio dell’anno scorso e il tuo rapporto con il datore: il calcolatore ti dice se puoi aprire la partita IVA e se il forfettario resta accessibile.',
+    intro: 'Partita IVA e lavoro dipendente: indica lo stipendio dell’anno scorso e il tuo rapporto con il datore e il calcolatore ti dice se puoi aprire la partita IVA e se il forfettario resta accessibile.',
     resume: (H) => {
       const { f, f7, gs } = d(H);
-      return `<p>Un dipendente del settore privato può aprire la partita IVA e lavorare in proprio accanto allo stipendio, purché il contratto non lo vieti e l’attività non faccia concorrenza al datore di lavoro. Il nodo è il regime fiscale. Il forfettario è escluso per chi, nell’anno prima, ha avuto redditi da lavoro dipendente sopra una soglia, salvo che il rapporto sia cessato: per il 2025 la soglia era di ${H.eur(f.sogliaDipendente2025)} (legge 207/2024), e il testo unico in vigore dal 2027 la fissa in ${H.eur(f7.sogliaDipendente)}. Il valore applicabile al 2026 va ancora verificato sulla legge di bilancio. È escluso anche chi lavora soprattutto per il datore attuale o per quello dei due anni precedenti. Il dipendente pubblico a tempo pieno, di regola, non può aprire la partita IVA senza l’autorizzazione della sua amministrazione. Sul reddito della partita IVA, il dipendente già iscritto all’INPS versa alla Gestione separata il ${H.pct(gs.aliquotaAltraCopertura, 0)}.</p>`;
+      return `<p>Un dipendente del settore privato può aprire la partita IVA e lavorare in proprio accanto allo stipendio, purché il contratto non lo vieti e l’attività non faccia concorrenza al datore di lavoro. Il nodo è il regime fiscale. Il forfettario è escluso per chi, nell’anno prima, ha avuto redditi da lavoro dipendente sopra una soglia, salvo che il rapporto sia cessato: per il 2025 e il 2026 la soglia è di ${H.eur(f.sogliaDipendente)} (legge 207/2024, art. 1 c. 12); il testo unico in vigore dal 2027 la riporta a ${H.eur(f7.sogliaDipendente)}, salvo una nuova proroga. È escluso anche chi lavora soprattutto per il datore attuale o per quello dei due anni precedenti. Il dipendente pubblico a tempo pieno, di regola, non può aprire la partita IVA senza l’autorizzazione della sua amministrazione. Sul reddito della partita IVA, il dipendente già iscritto all’INPS versa alla Gestione separata il ${H.pct(gs.aliquotaAltraCopertura, 0)}.</p>`;
     },
     body: (H) => {
       const { f, f7, gs } = d(H);
       return `<h2>Partita IVA e lavoro dipendente: le cause di esclusione dal forfettario</h2>
 <p>La ${H.src('l190', 'legge 190/2014, art. 1 c. 57')}, elenca chi non può usare il forfettario. Due cause riguardano chi ha uno stipendio. La prima: redditi da lavoro dipendente o assimilati sopra la soglia nell’anno precedente, a meno che il rapporto di lavoro sia cessato. La seconda: attività svolta prevalentemente nei confronti del datore di lavoro attuale o di quelli dei due anni precedenti, o di soggetti a loro riconducibili. Dal 2027 le stesse regole sono nell’art. 233 del ${H.src('tuRedditi', 'testo unico delle imposte sui redditi')}.</p>
-<h2>La soglia dello stipendio: cosa sappiamo</h2>
-${H.table(['Anno', 'Soglia', 'Stato della verifica'], [
-  ['2025', H.eur(f.sogliaDipendente2025), 'Legge di bilancio 2025 (L. 207/2024)'],
-  ['2026', H.eur(f.sogliaDipendente) + ' nel calcolatore', 'Da verificare: proroga della soglia 2025 non controllata'],
-  ['2027', H.eur(f7.sogliaDipendente), 'Testo unico imposte sui redditi'],
+<h2>La soglia dello stipendio, anno per anno</h2>
+${H.table(['Anno in cui usi il forfettario', 'Stipendio massimo dell’anno prima', 'Fonte'], [
+  ['2025 e 2026', H.eur(f.sogliaDipendente), 'Legge 207/2024, art. 1 c. 12'],
+  ['2027', H.eur(f7.sogliaDipendente), 'Testo unico imposte sui redditi, art. 233'],
 ], undefined, ['l', 'r', 'l'])}
-<p>Per prudenza il calcolatore usa per il 2026 il valore del testo unico e lo segnala. Se il tuo stipendio è tra le due cifre, verifica la norma in vigore prima di scegliere il regime.</p>
+<p>La soglia più alta è stata prevista dalla ${H.src('l207', 'legge 207/2024')} solo per il 2025 e il 2026. Se nel 2026 hai uno stipendio tra le due cifre e vuoi il forfettario nel 2027, controlla la legge di bilancio 2027 quando sarà approvata: oggi la regola scritta è ${H.eur(f7.sogliaDipendente)}.</p>
 <h2>Il dipendente pubblico</h2>
 <p>Il dipendente pubblico a tempo pieno ha un regime di incompatibilità più severo: l’esercizio di attività professionali o commerciali è in genere vietato, e gli incarichi esterni richiedono l’autorizzazione dell’amministrazione. Il part-time fino alla metà dell’orario apre più possibilità. Le regole dipendono dal contratto e dall’ente: chiedile all’ufficio del personale prima di aprire.</p>
 <h2>I contributi sul reddito autonomo</h2>
@@ -62,22 +61,21 @@ ${H.table(['Anno', 'Soglia', 'Stato della verifica'], [
     title: 'Partita IVA and employment 2026: can you have both?',
     description: 'Italian VAT number alongside a job in 2026: when you may open one, the salary threshold for the flat-rate scheme, the former-employer ban and public employees.',
     h1: 'VAT number and employment: can you have both? (partita IVA and employment)',
-    intro: 'Partita IVA and employment: give last year’s salary and your relationship with your employer: the calculator tells you whether you can open a VAT number and whether the flat-rate scheme stays open.',
+    intro: 'Partita IVA and employment: give last year’s salary and your relationship with your employer and the calculator tells you whether you can open a VAT number and whether the flat-rate scheme stays open.',
     resume: (H) => {
       const { f, f7, gs } = d(H);
-      return `<p>A private-sector employee in Italy may open a VAT number and work on their own account alongside their salary, provided the contract does not forbid it and the work does not compete with the employer. The sticking point is the tax regime. The flat-rate scheme (forfettario) is closed to anyone whose employment income last year exceeded a threshold, unless the job has ended: for 2025 the threshold was ${H.eur(f.sogliaDipendente2025)} (Law 207/2024), and the consolidated code in force from 2027 sets it at ${H.eur(f7.sogliaDipendente)}. The figure for 2026 still has to be checked against the budget law. Also excluded is anyone working mainly for their current employer or one from the previous two years. A full-time public employee generally cannot open a VAT number without their administration’s authorisation. On self-employed income, an employee already enrolled with INPS pays the separate scheme ${H.pct(gs.aliquotaAltraCopertura, 0)}.</p>`;
+      return `<p>A private-sector employee in Italy may open a VAT number and work on their own account alongside their salary, provided the contract does not forbid it and the work does not compete with the employer. The sticking point is the tax regime. The flat-rate scheme (forfettario) is closed to anyone whose employment income last year exceeded a threshold, unless the job has ended: for 2025 and 2026 the threshold is ${H.eur(f.sogliaDipendente)} (Law 207/2024, art. 1(12)); the consolidated code in force from 2027 brings it back to ${H.eur(f7.sogliaDipendente)}, unless it is extended again. Also excluded is anyone working mainly for their current employer or one from the previous two years. A full-time public employee generally cannot open a VAT number without their administration’s authorisation. On self-employed income, an employee already enrolled with INPS pays the separate scheme ${H.pct(gs.aliquotaAltraCopertura, 0)}.</p>`;
     },
     body: (H) => {
       const { f, f7, gs } = d(H);
       return `<h2>Partita IVA and employment: exclusions from the flat-rate scheme</h2>
 <p>${H.src('l190', 'Law 190/2014, art. 1(57)')} lists who cannot use the flat-rate scheme. Two exclusions concern people with a salary. First: employment or similar income above the threshold in the previous year, unless the job has ended. Second: work done mainly for the current employer or those of the previous two years, or parties connected with them. From 2027 the same rules are in art. 233 of the ${H.src('tuRedditi', 'consolidated income tax code')}.</p>
-<h2>The salary threshold: what we know</h2>
-${H.table(['Year', 'Threshold', 'Status'], [
-  ['2025', H.eur(f.sogliaDipendente2025), '2025 budget law (Law 207/2024)'],
-  ['2026', H.eur(f.sogliaDipendente) + ' in the calculator', 'To be checked: extension of the 2025 threshold not verified'],
-  ['2027', H.eur(f7.sogliaDipendente), 'Consolidated income tax code'],
+<h2>The salary threshold, year by year</h2>
+${H.table(['Year you use the flat-rate scheme', 'Maximum salary the year before', 'Source'], [
+  ['2025 and 2026', H.eur(f.sogliaDipendente), 'Law 207/2024, art. 1(12)'],
+  ['2027', H.eur(f7.sogliaDipendente), 'Consolidated income tax code, art. 233'],
 ], undefined, ['l', 'r', 'l'])}
-<p>To be safe, the calculator uses the consolidated code’s figure for 2026 and flags it. If your salary falls between the two figures, check the rule in force before choosing your regime.</p>
+<p>The higher threshold was set by ${H.src('l207', 'Law 207/2024')} for 2025 and 2026 only. If your 2026 salary falls between the two figures and you want the flat-rate scheme in 2027, check the 2027 budget law once it is passed: as written today, the rule is ${H.eur(f7.sogliaDipendente)}.</p>
 <h2>Public employees</h2>
 <p>Full-time public employees face stricter incompatibility rules: professional or commercial activity is generally forbidden, and outside assignments need the administration’s authorisation. Part-time work up to half the hours opens more options. The rules depend on the contract and the body: ask your personnel office before opening.</p>
 <h2>Contributions on self-employed income</h2>

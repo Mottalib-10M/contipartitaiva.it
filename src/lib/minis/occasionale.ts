@@ -1,4 +1,5 @@
-import { occasionale } from '../engine';
+import { occasionale, J } from '../engine';
+const S = J(2026).gs.sogliaOccasionale;
 import { T, eur, EX, siNo, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Ricevuta per prestazione occasionale : ritenuta, INPS au-delà de 5 000 €, bollo. */
@@ -21,9 +22,9 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Contributi INPS a tuo carico (1/3)', 'INPS contributions you pay (1/3)'), eur(o.quotaLavoratore, l)],
         [T(l, 'Marca da bollo sulla ricevuta', 'Revenue stamp on the receipt'), eur(o.bollo, l)],
       ],
-      alert: o.iscrizione ? T(l, 'Hai superato 5.000 €: serve l’iscrizione alla Gestione separata.', 'You are over €5,000: you must join the INPS separate scheme.') : undefined,
-      details: [[T(l, 'Parte oltre 5.000 € soggetta a INPS', 'Part above €5,000 subject to INPS'), eur(o.quotaSoggetta, l)], [T(l, 'Contributi a carico del committente (2/3)', 'Contributions paid by the client (2/3)'), eur(o.quotaCommittente, l)], [T(l, 'Bollo', 'Stamp'), T(l, 'Di solito a carico di chi riceve, salvo accordo diverso', 'Usually charged to the recipient unless agreed otherwise')]],
-      sources: T(l, 'TU versamenti art. 38; DL 269/2003 art. 44; circolare INPS 8/2026; D.P.R. 642/1972.', 'Legislative Decree 33/2025 art. 38; Decree-Law 269/2003 art. 44; INPS circular 8/2026; Decree 642/1972.'),
+      alert: o.iscrizione ? T(l, `Hai superato ${eur(S, l)}: serve l’iscrizione alla Gestione separata.`, `You are over ${eur(S, l)}: you must join the INPS separate scheme.`) : undefined,
+      details: [[T(l, `Parte oltre ${eur(S, l)} soggetta a INPS`, `Part above ${eur(S, l)} subject to INPS`), eur(o.quotaSoggetta, l)], [T(l, 'Contributi a carico del committente (2/3)', 'Contributions paid by the client (2/3)'), eur(o.quotaCommittente, l)], [T(l, 'Bollo', 'Stamp'), T(l, 'Di solito a carico di chi riceve, salvo accordo diverso', 'Usually charged to the recipient unless agreed otherwise')]],
+      sources: T(l, 'D.P.R. 600/1973 art. 25; DL 269/2003 art. 44; circolare INPS 8/2026; D.P.R. 642/1972.', 'Decree 600/1973 art. 25; Decree-Law 269/2003 art. 44; INPS circular 8/2026; Decree 642/1972.'),
     };
   },
 });

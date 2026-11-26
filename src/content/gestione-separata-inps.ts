@@ -7,8 +7,7 @@ const ej = (H: Helpers) => {
   const r = H.M.contributiGS(ex.reddito, 'senzaCassa', 2026);
   const basso = H.M.contributiGS(g.minimale / 2, 'senzaCassa', 2026);
   const alto = H.M.contributiGS(g.massimale + g.minimale, 'senzaCassa', 2026);
-  const ac = { primo: H.M.c2(r.contributi * g.accontoQuota), secondo: H.M.c2(r.contributi * g.accontoQuota) };
-  return { g, ex, r, basso, alto, ac };
+  return { g, ex, r, basso, alto };
 };
 
 export default defineGuide({
@@ -29,24 +28,24 @@ export default defineGuide({
     intro: 'Se lavori con partita IVA e la tua professione non ha una cassa propria, versi i contributi alla Gestione separata dell’INPS. Inserisci il reddito: il calcolo applica l’aliquota del 2026, il massimale e ti dice quanti mesi di pensione ti vengono accreditati.',
     resume: (H) => {
       const { g, ex, r } = ej(H);
-      return `<p>La Gestione separata è la cassa dell’INPS per i professionisti con partita IVA che non hanno un ordine con previdenza propria (consulenti, grafici, sviluppatori, formatori) e per i collaboratori. Nel 2026 il professionista che non ha altra copertura paga il ${H.pct(g.aliquotaSenzaCassa, 2)} del reddito: è la somma dell’aliquota per la pensione e di piccole quote per maternità, malattia e indennità ISCRO. Chi è già pensionato o iscritto a un’altra gestione obbligatoria paga il ${H.pct(g.aliquotaAltraCopertura, 0)}. Il calcolo si fa sul reddito, cioè compensi meno spese, fino al massimale di ${H.eur(g.massimale)}; sopra non si versa nulla. Non esiste un contributo minimo obbligatorio: con un reddito sotto ${H.eur(g.minimale)} paghi meno, ma l’anno vale meno di dodici mesi di pensione. Con un reddito di ${H.eur(ex.reddito)}, il caso del nostro esempio, i contributi sono ${H.eur(r.contributi, 2)} e l’anno conta per intero. Si versano con l’F24 alle date delle tasse: saldo e primo acconto a giugno, secondo acconto a novembre.</p>`;
+      return `<p>La Gestione separata è la cassa dell’INPS per i professionisti con partita IVA che non hanno un ordine con previdenza propria (consulenti, grafici, sviluppatori, formatori) e per i collaboratori. Nel 2026 il professionista che non ha altra copertura paga il ${H.pct(g.aliquotaSenzaCassa, 2)} del reddito: è la somma dell’aliquota per la pensione e di piccole quote per maternità, malattia e ISCRO, l’indennità per chi perde gran parte del reddito. Chi è già pensionato o iscritto a un’altra gestione obbligatoria paga il ${H.pct(g.aliquotaAltraCopertura, 0)}. Il calcolo si fa sul reddito, cioè compensi meno spese, fino al massimale di ${H.eur(g.massimale)}; sopra non si versa nulla. Non esiste un contributo minimo obbligatorio: con un reddito sotto ${H.eur(g.minimale)} paghi meno, ma l’anno vale meno di dodici mesi di pensione. Con un reddito di ${H.eur(ex.reddito)}, il caso del nostro esempio, i contributi sono ${H.eur(r.contributi, 2)} e l’anno conta per intero. Si versano con l’F24 alle date delle tasse: saldo e primo acconto a giugno, secondo acconto a novembre.</p>`;
     },
     body: (H) => {
-      const { g, ex, r, basso, alto, ac } = ej(H);
+      const { g, ex, r, basso, alto } = ej(H);
       return `<h2>Gestione separata INPS: le aliquote del 2026</h2>
 ${H.table(['Chi sei', 'Aliquota 2026'], [
   ['Professionista con partita IVA, senza altra previdenza', H.pct(g.aliquotaSenzaCassa, 2)],
   ['Professionista già pensionato o iscritto a un’altra gestione', H.pct(g.aliquotaAltraCopertura, 0)],
-  ['Collaboratore (co.co.co.) senza altra previdenza, con DIS-COLL', H.pct(g.aliquotaCollaboratori, 2)],
+  ['Collaboratore (co.co.co.) senza altra previdenza, con DIS-COLL (indennità di disoccupazione)', H.pct(g.aliquotaCollaboratori, 2)],
   ['Lavoratore autonomo occasionale oltre la soglia annua', H.pct(g.aliquotaOccasionali, 2)],
 ], 'Fonte: circolare INPS n. 8 del 3 febbraio 2026', ['l', 'r'])}
 <p>La ${H.src('circInps8', 'circolare INPS 8/2026')} conferma le aliquote dell’anno prima. Per il professionista l’aliquota è tutta a suo carico; per il collaboratore due terzi li paga il committente e un terzo il lavoratore.</p>
 <h2>Minimale e massimale</h2>
 <p>Il massimale del 2026 è ${H.eur(g.massimale)}: il reddito oltre questa cifra non paga contributi. Con ${H.eur(g.massimale + g.minimale)} di reddito versi ${H.eur(alto.contributi, 2)}, come con ${H.eur(g.massimale)}. Il minimale è ${H.eur(g.minimale)}: è il reddito che serve perché l’anno valga dodici mesi per la pensione. Con metà di quella cifra (${H.eur(g.minimale / 2)}) versi ${H.eur(basso.contributi, 2)} e l’INPS ti accredita ${H.num(basso.mesi)} mesi. Puoi versare un’integrazione volontaria per arrivare a dodici, ma non è un obbligo.</p>
 <h2>Il caso di Luca</h2>
-<p>Luca, consulente informatico in regime ordinario, ha dichiarato ${H.eur(ex.reddito)} di reddito. Paga ${H.eur(r.contributi, 2)} di contributi. Questa somma è deducibile: abbassa il reddito su cui calcola l’IRPEF. Poiché quest’anno ha pagato contributi, l’anno prossimo verserà anche gli acconti: ${H.eur(ac.primo, 2)} a giugno e ${H.eur(ac.secondo, 2)} a novembre, se il reddito resta uguale.</p>
+<p>Luca, consulente informatico in regime ordinario, ha dichiarato ${H.eur(ex.reddito)} di reddito. Paga ${H.eur(r.contributi, 2)} di contributi. Questa somma è deducibile: abbassa il reddito su cui calcola l’IRPEF. Poiché quest’anno ha pagato contributi, l’anno prossimo verserà anche gli acconti, a giugno e a novembre: l’importo glielo calcola il quadro RR della dichiarazione.</p>
 <h2>Quando si paga</h2>
-<p>I contributi della Gestione separata seguono le date delle imposte sui redditi (${H.src('tuVersamenti', 'art. 8 c. 4 del testo unico versamenti')}): saldo dell’anno prima e primo acconto entro il ${H.date(H.M.calendarioRedditi(2026).saldo)}, secondo acconto entro il ${H.date(H.M.calendarioRedditi(2026).secondoAcconto)}. Nell’F24 usi la sezione INPS. Gli acconti sono due, ciascuno pari al ${H.pct(g.accontoQuota, 0)} dei contributi dell’anno prima, secondo le istruzioni INPS: controlla la tua causale nel cassetto previdenziale.</p>
+<p>I contributi della Gestione separata seguono le date delle imposte sui redditi (regola ripresa dal 2027 nell’${H.src('tuVersamenti', 'art. 8 c. 4 del testo unico versamenti')}): saldo dell’anno prima e primo acconto entro il ${H.date(H.M.calendarioRedditi(2026).saldo)}, secondo acconto entro il ${H.date(H.M.calendarioRedditi(2026).secondoAcconto)}. Nell’F24 usi la sezione INPS. Anche gli acconti dei contributi sono due, alle stesse date: l’importo e la causale li trovi nel quadro RR e nel cassetto previdenziale.</p>
 <p>Per il 2027 la circolare INPS uscirà a inizio anno: fino ad allora il calcolatore usa i valori del 2026 e lo dice.</p>`;
     },
     faqs: (H) => {
@@ -69,24 +68,24 @@ ${H.table(['Chi sei', 'Aliquota 2026'], [
     intro: 'If you work with an Italian VAT number and your profession has no fund of its own, you pay contributions to the INPS separate scheme (Gestione separata). Enter your income: the calculator applies the 2026 rate and the ceiling and tells you how many months of pension you are credited.',
     resume: (H) => {
       const { g, ex, r } = ej(H);
-      return `<p>The Gestione separata is the INPS fund for self-employed people with a VAT number whose profession has no pension fund of its own (consultants, designers, developers, trainers) and for collaborators. In 2026 a freelancer with no other cover pays ${H.pct(g.aliquotaSenzaCassa, 2)} of income: the pension rate plus small amounts for maternity, sickness and the ISCRO allowance. Someone already retired or enrolled in another compulsory scheme pays ${H.pct(g.aliquotaAltraCopertura, 0)}. It is charged on income, meaning fees minus expenses, up to a ceiling of ${H.eur(g.massimale)}; nothing is due above it. There is no compulsory minimum payment: with income below ${H.eur(g.minimale)} you pay less, but the year counts for fewer than twelve months of pension. With income of ${H.eur(ex.reddito)}, our example, contributions come to ${H.eur(r.contributi, 2)} and the year counts in full. They are paid by F24 on the income tax dates: balance and first instalment in June, second instalment in November.</p>`;
+      return `<p>The Gestione separata is the INPS fund for self-employed people with a VAT number whose profession has no pension fund of its own (consultants, designers, developers, trainers) and for collaborators. In 2026 a freelancer with no other cover pays ${H.pct(g.aliquotaSenzaCassa, 2)} of income: the pension rate plus small amounts for maternity, sickness and ISCRO, the allowance for those who lose most of their income. Someone already retired or enrolled in another compulsory scheme pays ${H.pct(g.aliquotaAltraCopertura, 0)}. It is charged on income, meaning fees minus expenses, up to a ceiling of ${H.eur(g.massimale)}; nothing is due above it. There is no compulsory minimum payment: with income below ${H.eur(g.minimale)} you pay less, but the year counts for fewer than twelve months of pension. With income of ${H.eur(ex.reddito)}, our example, contributions come to ${H.eur(r.contributi, 2)} and the year counts in full. They are paid by F24 on the income tax dates: balance and first instalment in June, second instalment in November.</p>`;
     },
     body: (H) => {
-      const { g, ex, r, basso, alto, ac } = ej(H);
+      const { g, ex, r, basso, alto } = ej(H);
       return `<h2>Gestione separata INPS: the 2026 rates</h2>
 ${H.table(['Who you are', '2026 rate'], [
   ['Freelancer with a VAT number, no other pension cover', H.pct(g.aliquotaSenzaCassa, 2)],
   ['Freelancer already retired or in another scheme', H.pct(g.aliquotaAltraCopertura, 0)],
-  ['Collaborator (co.co.co.) with no other cover, with DIS-COLL', H.pct(g.aliquotaCollaboratori, 2)],
+  ['Collaborator (co.co.co.) with no other cover, with DIS-COLL (unemployment benefit)', H.pct(g.aliquotaCollaboratori, 2)],
   ['Occasional self-employed worker above the yearly threshold', H.pct(g.aliquotaOccasionali, 2)],
 ], 'Source: INPS circular No. 8 of 3 February 2026', ['l', 'r'])}
 <p>${H.src('circInps8', 'INPS circular 8/2026')} keeps last year’s rates. A freelancer bears the whole rate; for a collaborator the client pays two thirds and the worker one third.</p>
 <h2>Minimum and ceiling</h2>
 <p>The 2026 ceiling is ${H.eur(g.massimale)}: income above it pays nothing. On ${H.eur(g.massimale + g.minimale)} you pay ${H.eur(alto.contributi, 2)}, the same as on ${H.eur(g.massimale)}. The minimum is ${H.eur(g.minimale)}: the income needed for the year to count as twelve months. On half of it (${H.eur(g.minimale / 2)}) you pay ${H.eur(basso.contributi, 2)} and INPS credits ${H.num(basso.mesi)} months. You may top up voluntarily to reach twelve, but you do not have to.</p>
 <h2>Luca’s case</h2>
-<p>Luca, an IT consultant under the ordinary regime, declared income of ${H.eur(ex.reddito)}. He pays ${H.eur(r.contributi, 2)} in contributions, which are deductible: they lower the income on which his IRPEF income tax is worked out. Having paid contributions this year, next year he also pays instalments: ${H.eur(ac.primo, 2)} in June and ${H.eur(ac.secondo, 2)} in November if his income stays the same.</p>
+<p>Luca, an IT consultant under the ordinary regime, declared income of ${H.eur(ex.reddito)}. He pays ${H.eur(r.contributi, 2)} in contributions, which are deductible: they lower the income on which his IRPEF income tax is worked out. Having paid contributions this year, next year he also pays instalments, in June and November: the RR section of his tax return works out the amount.</p>
 <h2>When you pay</h2>
-<p>Separate scheme contributions follow the income tax dates (${H.src('tuVersamenti', 'art. 8(4) of the consolidated payments code')}): last year’s balance and the first instalment by ${H.date(H.M.calendarioRedditi(2026).saldo)}, the second instalment by ${H.date(H.M.calendarioRedditi(2026).secondoAcconto)}. On the F24 you use the INPS section. There are two instalments, each ${H.pct(g.accontoQuota, 0)} of last year’s contributions, under INPS instructions: check your payment code in your INPS account.</p>
+<p>Separate scheme contributions follow the income tax dates (a rule restated from 2027 in ${H.src('tuVersamenti', 'art. 8(4) of the consolidated payments code')}): last year’s balance and the first instalment by ${H.date(H.M.calendarioRedditi(2026).saldo)}, the second instalment by ${H.date(H.M.calendarioRedditi(2026).secondoAcconto)}. On the F24 you use the INPS section. Contributions also have two instalments, on the same dates: you find the amount and the payment code in the RR section of the return and in your INPS account.</p>
 <p>The INPS circular for 2027 will come out early in the year; until then the calculator uses the 2026 values and says so.</p>`;
     },
     faqs: (H) => {

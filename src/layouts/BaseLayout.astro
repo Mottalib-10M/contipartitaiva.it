@@ -32,7 +32,7 @@ const otherLocales = LOCALES.filter((l) => l !== lang);
 // Un emplacement passé sous condition ({cond && <p slot=…>}) compte comme présent pour
 // Astro.slots.has : on regarde ce qu'il rend, sinon une rangée vide de 13 px s'ajoute (/en/).
 const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('crumb-aside')).trim() : '';
-const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
+const LANG_NAME: Record<string, string> = { it: 'Italiano', en: 'English' };
 ---
 <!doctype html>
 <html lang={LANG_TAGS[lang]}>

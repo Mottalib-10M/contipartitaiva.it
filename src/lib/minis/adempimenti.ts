@@ -25,7 +25,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'Prossima grande scadenza', 'Next big deadline'), data(v.regime === 1 ? iva.saldo : r.saldo, l)],
       rows,
       note: v.regime === 2 ? T(l, `In forfettario: niente IVA, niente ritenuta, fattura elettronica sì, bollo da ${eur(J(a).bollo.importo, l)} oltre ${eur(J(a).bollo.soglia, l)}.`, `Flat-rate: no VAT, no withholding, e-invoices yes, ${eur(J(a).bollo.importo, l)} stamp above ${eur(J(a).bollo.soglia, l)}.`) : T(l, 'Se i clienti sono imprese, ti trattengono il 20% di ritenuta.', 'If your clients are businesses, they withhold 20%.'),
-      sources: T(l, 'D.P.R. 435/2001 art. 17; D.P.R. 322/1998; TU versamenti artt. 8, 72.', 'Decree 435/2001 art. 17; Decree 322/1998; Legislative Decree 33/2025 arts. 8, 72.'),
+      sources: T(l, 'D.P.R. 435/2001 art. 17; D.P.R. 322/1998; istruzioni Redditi PF 2026 dell’Agenzia delle Entrate.', 'Decree 435/2001 art. 17; Decree 322/1998; Revenue Agency 2026 Redditi PF instructions.'),
     };
   },
 });

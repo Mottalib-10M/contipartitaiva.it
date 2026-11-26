@@ -14,9 +14,9 @@ export default (l: L): MiniSpec => ({
     const sez = sezioneAteco(g.divisione);
     if (g.ambiguo || !g.gruppo) return { head: [T(l, 'Sezione', 'Section'), sez ?? '—'], rows: [], alert: T(l, 'Servono anche le cifre dopo il punto per sapere il gruppo.', 'The digits after the point are needed to know the group.') };
     return {
-      head: [T(l, 'Gruppo dell’allegato', 'Annex group'), `${g.gruppo.gruppo}`],
-      rows: [[T(l, 'Settore', 'Sector'), l === 'en' ? g.gruppo.en : g.gruppo.it], [T(l, 'Sezione ATECO 2007', 'ATECO 2007 section'), sez ?? '—'], [T(l, 'Coefficiente di redditività', 'Profitability coefficient'), pct(g.gruppo.coeff, l)]],
-      note: T(l, 'Il coefficiente serve solo a chi è in forfettario. Si legge ancora sui codici ATECO 2007.', 'The coefficient only matters under the flat-rate scheme. It is still read on ATECO 2007 codes.'),
+      head: [T(l, 'Coefficiente di redditività (forfettario)', 'Profitability coefficient (flat-rate scheme)'), pct(g.gruppo.coeff, l)],
+      rows: [[T(l, 'Settore', 'Sector'), l === 'en' ? g.gruppo.en : g.gruppo.it], [T(l, 'Sezione ATECO 2007', 'ATECO 2007 section'), sez ?? '—'], [T(l, 'Gruppo nella tabella di legge', 'Group in the statutory table'), `${g.gruppo.gruppo}`]],
+      note: T(l, 'È la parte dei ricavi che conta come reddito nel forfettario. Si legge ancora sui codici ATECO 2007.', 'It is the share of revenue that counts as income under the flat-rate scheme. It is still read on ATECO 2007 codes.'),
       sources: T(l, 'TU imposte sui redditi, art. 235 c. 6 e allegato D; L. 190/2014, allegato 4.', 'Consolidated income tax code, art. 235(6) and annex D; Law 190/2014, annex 4.'),
     };
   },

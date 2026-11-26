@@ -24,7 +24,7 @@ export default defineGuide({
     title: 'Chiudere partita IVA 2026: termine e ultime scadenze',
     description: 'Chiudere la partita IVA nel 2026: entro quanti giorni comunicarlo, ultime dichiarazioni IVA e dei redditi, contributi da saldare e fatture ancora aperte.',
     h1: 'Chiudere la partita IVA: entro quando e cosa resta',
-    intro: 'Chiudere partita IVA: inserisci l’ultimo giorno di attività: il calcolatore ti dà il termine per la chiusura e le date delle ultime dichiarazioni e dei saldi.',
+    intro: 'Chiudere partita IVA: inserisci l’ultimo giorno di attività e il calcolatore ti dà il termine per la chiusura e le date delle ultime dichiarazioni e dei saldi.',
     resume: (H) => {
       const { v, fine, chiusura, iva, red } = d(H);
       return `<p>Per chiudere la partita IVA si presenta la dichiarazione di cessazione, con lo stesso modello usato per l’apertura, entro ${v.termini.inizioAttivita} giorni dalla fine dell’attività. Chi ha smesso di lavorare il ${H.date(fine)} deve comunicarlo entro il ${H.date(chiusura)}. Il professionista usa il modello AA9/12 sul sito dell’Agenzia delle Entrate; artigiani, commercianti e imprese passano dalla Comunicazione unica, che cancella anche l’iscrizione al Registro delle imprese e all’INPS. Chiudere non chiude i conti: restano l’ultima dichiarazione IVA, da inviare entro il ${H.date(iva.invioEntro)} con il saldo del ${H.date(iva.saldo)} per chi era in ordinario, il saldo di imposte e contributi dell’ultimo anno il ${H.date(red.saldo)} e l’ultimo modello Redditi entro il ${H.date(red.invio)}. L’attività si considera cessata solo quando hai fatturato tutti i compensi e definito tutti i rapporti: una fattura incassata dopo la chiusura va comunque emessa, e il fisco può contestare una chiusura anticipata.</p>`;
@@ -45,7 +45,7 @@ ${H.table(['Cosa', 'Entro'], [
 <h2>Fatture aperte e crediti</h2>
 <p>Una partita IVA non si può chiudere finché ci sono operazioni da completare. I compensi incassati dopo la cessazione restano compensi professionali e vanno fatturati: per questo conviene incassare tutto prima, o tenere aperta la partita IVA fino all’ultimo incasso. Un eventuale credito IVA si può chiedere a rimborso nell’ultima dichiarazione IVA. Beni dell’attività che passi a uso personale possono dover essere fatturati a te stesso con IVA.</p>
 <h2>INPS e Camera di commercio</h2>
-<p>Il professionista in Gestione separata non deve fare altro con l’INPS: i contributi si chiudono con l’ultimo saldo. Chi è iscritto alla gestione artigiani o commercianti viene cancellato con la Comunicazione unica; i contributi fissi si pagano fino al mese di chiusura. Anche il diritto camerale dell’anno in corso può restare dovuto. Questi importi non li riportiamo perché non li abbiamo riletti sulle fonti.</p>
+<p>Il professionista in Gestione separata non deve fare altro con l’INPS: i contributi si chiudono con l’ultimo saldo. Chi è iscritto alla gestione artigiani o commercianti viene cancellato con la Comunicazione unica; i contributi fissi si pagano fino al mese di chiusura. Anche il diritto camerale dell’anno in corso può restare dovuto. Gli importi li trovi nella circolare INPS dell’anno e presso la tua Camera di commercio.</p>
 <h2>Riaprire in futuro</h2>
 <p>Se un giorno riprendi l’attività, aprirai una nuova partita IVA con la stessa procedura: vedi ${H.a('aprire-partita-iva', 'aprire la partita IVA')}. Attenzione al forfettario con l’aliquota ridotta per le nuove attività: tra le condizioni c’è quella di non aver esercitato un’attività simile nei tre anni precedenti.</p>`;
     },
@@ -63,7 +63,7 @@ ${H.table(['Cosa', 'Entro'], [
     title: 'Chiudere partita IVA 2026: deadline and final obligations',
     description: 'Closing an Italian VAT number in 2026: how many days you have to report it, the final VAT and income tax returns, contributions to settle and open invoices.',
     h1: 'Closing an Italian VAT number: by when and what remains (chiudere partita IVA)',
-    intro: 'Chiudere partita IVA: enter your last day of business: the calculator gives the closing deadline and the dates of the final returns and payments.',
+    intro: 'Chiudere partita IVA: enter your last day of business and the calculator gives the closing deadline and the dates of the final returns and payments.',
     resume: (H) => {
       const { v, fine, chiusura, iva, red } = d(H);
       return `<p>To close an Italian VAT number you file a cessation notice, on the same form used to open it, within ${v.termini.inizioAttivita} days of the end of the activity. Someone who stopped working on ${H.date(fine)} must report it by ${H.date(chiusura)}. Professionals use form AA9/12 on the Revenue Agency’s website; craftsmen, traders and businesses go through the Comunicazione unica, which also removes them from the Business Register and INPS. Closing does not settle the accounts: the final VAT return is still due by ${H.date(iva.invioEntro)}, with the balance on ${H.date(iva.saldo)} for ordinary-regime workers, the last year’s tax and contribution balance on ${H.date(red.saldo)} and the last Redditi return by ${H.date(red.invio)}. The activity only counts as ended once all fees have been invoiced and all dealings wound up: an invoice collected after closure must still be issued, and the tax office can challenge a premature closure.</p>`;
@@ -84,7 +84,7 @@ ${H.table(['What', 'By'], [
 <h2>Open invoices and credits</h2>
 <p>A VAT number cannot be closed while transactions remain to be completed. Fees collected after cessation are still professional fees and must be invoiced: so it is best to collect everything first, or keep the VAT number open until the last payment. Any VAT credit can be claimed back in the final VAT return. Business assets you take for personal use may have to be invoiced to yourself with VAT.</p>
 <h2>INPS and the Chamber of Commerce</h2>
-<p>A professional in the separate scheme has nothing more to do with INPS: contributions end with the last balance. Members of the craftsmen or traders scheme are removed through the Comunicazione unica; fixed contributions are due up to the month of closure. The current year’s chamber of commerce fee may also remain due. We do not quote these amounts as we have not reread them at source.</p>
+<p>A professional in the separate scheme has nothing more to do with INPS: contributions end with the last balance. Members of the craftsmen or traders scheme are removed through the Comunicazione unica; fixed contributions are due up to the month of closure. The current year’s chamber of commerce fee may also remain due. The amounts are in that year’s INPS circular and available from your chamber of commerce.</p>
 <h2>Reopening later</h2>
 <p>If you start again one day, you open a new VAT number with the same procedure: see ${H.a('aprire-partita-iva', 'opening a VAT number')}. Watch the reduced flat-rate tax for new businesses: one condition is not having carried on a similar activity in the previous three years.</p>`;
     },

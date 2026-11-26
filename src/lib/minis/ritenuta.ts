@@ -26,7 +26,7 @@ export default (l: L): MiniSpec => ({
       ],
       alert: forf ? T(l, 'In forfettario nessuna ritenuta: scrivi in fattura che il reddito è soggetto a imposta sostitutiva.', 'Flat-rate scheme: no withholding; state on the invoice that the income is subject to the substitute tax.') : !v.sostituto ? T(l, 'Cliente privato: nessuna ritenuta, incassi tutto.', 'Private client: no withholding, you receive the full amount.') : undefined,
       note: T(l, 'La ritenuta non è persa: la scali dalle tue tasse dell’anno.', 'The withholding is not lost: you deduct it from your tax for the year.'),
-      sources: T(l, 'D.P.R. 600/1973 art. 25; TU versamenti (D.Lgs. 33/2025) art. 38; L. 662/1996 art. 1 c. 212 (rivalsa 4%).', 'Decree 600/1973 art. 25; Legislative Decree 33/2025 art. 38; Law 662/1996 art. 1(212) (4% surcharge).'),
+      sources: T(l, 'D.P.R. 600/1973 art. 25; dal 2027 TU versamenti (D.Lgs. 33/2025) art. 38; L. 662/1996 art. 1 c. 212 (rivalsa 4%).', 'Decree 600/1973 art. 25; from 2027 Legislative Decree 33/2025 art. 38; Law 662/1996 art. 1(212) (4% surcharge).'),
     };
   },
 });

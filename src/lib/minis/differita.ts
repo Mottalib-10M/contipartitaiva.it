@@ -12,7 +12,7 @@ export default (l: L): MiniSpec => ({
     const t = terminiFattura(isoDe(a, m, 1), 'differita', a);
     return {
       head: [T(l, 'Ultimo giorno per emetterla', 'Last day to issue it'), data(t.ultimoGiorno, l)],
-      rows: [[T(l, 'IVA da liquidare nel mese di', 'VAT goes into the return for'), `${meseNome(m, l)} ${a}`], [T(l, 'Cosa serve', 'What you need'), T(l, 'DDT o documento che provi ogni consegna o servizio', 'A delivery note or document proving each delivery or service')]],
+      rows: [[T(l, 'IVA da liquidare nel mese di', 'VAT goes into the return for'), `${meseNome(m, l)} ${a}`], [T(l, 'Cosa serve', 'What you need'), T(l, 'Documento di trasporto (DDT) o altro documento che provi ogni consegna o servizio', 'A delivery note or document proving each delivery or service')]],
       note: T(l, 'L’IVA della fattura differita va nel mese delle operazioni, non in quello di emissione.', 'VAT on a deferred invoice belongs to the month of the transactions, not the month it is issued.'),
       sources: T(l, 'D.P.R. 633/1972 art. 21 c. 4 lett. a; TU IVA art. 72 c. 4 lett. a.', 'Decree 633/1972 art. 21(4)(a); consolidated VAT code art. 72(4)(a).'),
     };

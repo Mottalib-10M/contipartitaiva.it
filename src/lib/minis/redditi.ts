@@ -17,8 +17,8 @@ export default (l: L): MiniSpec => ({
     const p = piano(v.importo, v.rate, c.saldo, a);
     return {
       head: [T(l, 'Saldo e primo acconto', 'Balance and first instalment'), data(c.saldo, l)],
-      rows: [[T(l, `Oppure entro il ${data(c.saldoMaggiorato, l)}`, `Or by ${data(c.saldoMaggiorato, l)}`), T(l, `+${pct(c.maggiorazione, l, 2)}`, `+${pct(c.maggiorazione, l, 2)}`)], [T(l, 'Invio telematico', 'Online filing'), data(c.invio, l)], [T(l, 'Secondo acconto', 'Second instalment'), data(c.secondoAcconto, l)], [T(l, `${p.length} rate, ultima il ${data(p[p.length - 1].data, l)}`, `${p.length} instalments, last on ${data(p[p.length - 1].data, l)}`), eur(p.reduce((s, x) => s + x.totale, 0), l)]],
-      sources: T(l, 'D.P.R. 435/2001 art. 17; D.P.R. 322/1998 art. 2; TU versamenti art. 10.', 'Decree 435/2001 art. 17; Decree 322/1998 art. 2; Legislative Decree 33/2025 art. 10.'),
+      rows: [[T(l, `Oppure entro il ${data(c.saldoMaggiorato, l)}`, `Or by ${data(c.saldoMaggiorato, l)}`), T(l, `+${pct(c.maggiorazione, l, 2)}`, `+${pct(c.maggiorazione, l, 2)}`)], [T(l, 'Invio telematico', 'Online filing'), data(c.invio, l)], [T(l, 'Secondo acconto', 'Second instalment'), data(c.secondoAcconto, l)], [p.length === 1 ? T(l, 'In un’unica soluzione', 'In a single payment') : T(l, `In ${p.length} rate, ultima il ${data(p[p.length - 1].data, l)}, interessi compresi`, `In ${p.length} instalments, last on ${data(p[p.length - 1].data, l)}, interest included`), eur(p.reduce((s, x) => s + x.totale, 0), l)]],
+      sources: T(l, 'D.P.R. 435/2001 art. 17; D.P.R. 322/1998 art. 2; istruzioni Redditi PF 2026 (rate e interessi).', 'Decree 435/2001 art. 17; Decree 322/1998 art. 2; 2026 Redditi PF instructions (instalments and interest).'),
     };
   },
 });

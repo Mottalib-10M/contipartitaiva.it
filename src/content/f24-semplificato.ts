@@ -28,7 +28,7 @@ ${H.table(['Modello', 'Cosa contiene', 'Quando usarlo'], [
 <h2>Come si compila il semplificato</h2>
 <p>Ogni riga ha cinque campi principali: la sezione (ER per Erario, RG per Regioni, EL per enti locali), il codice tributo, il codice ente se serve, l’anno di riferimento e l’importo. La logica è la stessa del modello ordinario: il saldo si riferisce all’anno precedente, gli acconti all’anno in corso. Se ti serve il codice giusto per una voce, il calcolatore di ${H.a('modello-f24', 'modello F24')} lo indica.</p>
 <h2>Il canale di pagamento</h2>
-<p>Quale che sia il modello, l’art. 5 del ${H.src('tuVersamenti', 'testo unico versamenti')} obbliga chi ha la partita IVA a pagare con modalità telematiche. Se nel modulo usi un credito in compensazione, devi passare dai servizi dell’Agenzia. Le regole sono in ${H.a('pagare-f24-online', 'pagare l’F24 online')}.</p>
+<p>Quale che sia il modello, chi ha la partita IVA deve pagare con modalità telematiche; dal 2027 la regola è nell’art. 5 del ${H.src('tuVersamenti', 'testo unico versamenti')}. Se nel modulo usi un credito in compensazione, devi passare dai servizi dell’Agenzia. Le regole sono in ${H.a('pagare-f24-online', 'pagare l’F24 online')}.</p>
 <h2>Errori frequenti</h2>
 <p>Il più comune è compilare il semplificato e accorgersi alla fine che mancano i contributi: a quel punto serve un secondo F24, ordinario, per la parte INPS. Un altro è usare l’Elide per tributi che non lo richiedono; il pagamento in genere va a buon fine, ma le righe senza estremi dell’atto possono essere scartate. Se hai sbagliato modulo o sezione, la correzione si chiede all’Agenzia senza sanzioni, purché l’importo sia stato versato per intero e nei termini.</p>`,
     faqs: () => [
@@ -58,7 +58,7 @@ ${H.table(['Form', 'What it holds', 'When to use it'], [
 <h2>How to fill in the simplified form</h2>
 <p>Each line has five main fields: the section (ER for Treasury, RG for Regions, EL for local bodies), the tax code, the body’s code where needed, the reference year and the amount. The logic matches the ordinary form: the balance belongs to the previous year, instalments to the current one. If you need the right code for an item, the ${H.a('modello-f24', 'F24 form')} calculator gives it.</p>
 <h2>How you pay</h2>
-<p>Whatever the form, art. 5 of the ${H.src('tuVersamenti', 'consolidated payments code')} requires VAT-number holders to pay online. If you offset a credit on the form, you must go through the Agency’s services. The rules are in ${H.a('pagare-f24-online', 'paying the F24 online')}.</p>
+<p>Whatever the form, VAT-number holders must pay online; from 2027 the rule is in art. 5 of the ${H.src('tuVersamenti', 'consolidated payments code')}. If you offset a credit on the form, you must go through the Agency’s services. The rules are in ${H.a('pagare-f24-online', 'paying the F24 online')}.</p>
 <h2>Common mistakes</h2>
 <p>The most common is filling in the simplified form and realising at the end that contributions are missing: you then need a second, ordinary F24 for the INPS part. Another is using the Elide form for taxes that do not need it; payment usually goes through, but lines without the deed’s details can be rejected. If you used the wrong form or section, you can ask the Agency to correct it without penalty, as long as the full amount was paid on time.</p>`,
     faqs: () => [

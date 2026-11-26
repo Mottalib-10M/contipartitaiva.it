@@ -1,5 +1,5 @@
-import { calendarioIva, piano, annoDi } from '../engine';
-import { T, eur, data, type L } from './_kit';
+import { calendarioIva, piano, annoDi, J } from '../engine';
+import { T, eur, pct, data, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Dichiarazione IVA : date e rate del saldo. */
 export default (l: L): MiniSpec => ({
@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Esempio: saldo IVA ${v.anno} di ${eur(v.saldo, l)}`, `Example: ${v.anno} VAT balance of ${eur(v.saldo, l)}`),
   inputs: [
     { id: 'saldo', label: T(l, 'Saldo IVA a debito dell’anno', 'VAT balance due for the year'), def: 1200, unit: '€', max: 100000000 },
-    { id: 'rate', label: T(l, 'In quante rate mensili?', 'How many monthly instalments?'), def: 1, max: 9 },
+    { id: 'rate', label: T(l, 'In quante rate mensili?', 'How many monthly instalments?'), def: 1, max: 10 },
     { id: 'anno', label: T(l, 'Anno d’imposta', 'Tax year'), def: 2026, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
   ],
   run: (v) => {
@@ -17,8 +17,8 @@ export default (l: L): MiniSpec => ({
     const ult = p[p.length - 1];
     return {
       head: [T(l, 'Prima rata del saldo', 'First balance instalment'), data(c.saldo, l)],
-      rows: [[T(l, 'Invio della dichiarazione', 'Filing window'), `${data(c.invioDal, l)} – ${data(c.invioEntro, l)}`], [T(l, `Rate: ${p.length}, ultima il ${data(ult.data, l)}`, `Instalments: ${p.length}, last on ${data(ult.data, l)}`), eur(p.reduce((s, x) => s + x.totale, 0), l)]],
-      note: T(l, 'Le rate dopo la prima hanno interessi dello 0,33% al mese.', 'Instalments after the first carry 0.33% interest a month.'),
+      rows: [[T(l, 'Invio della dichiarazione', 'Filing window'), `${data(c.invioDal, l)} – ${data(c.invioEntro, l)}`], [p.length === 1 ? T(l, 'In un’unica soluzione', 'In a single payment') : T(l, `In ${p.length} rate, ultima il ${data(ult.data, l)}, interessi compresi`, `In ${p.length} instalments, last on ${data(ult.data, l)}, interest included`), eur(p.reduce((s, x) => s + x.totale, 0), l)]],
+      note: T(l, `Le rate dopo la prima hanno interessi dello ${pct(J(2027).acconti.interesseRateMensile, l, 2)} al mese.`, `Instalments after the first carry ${pct(J(2027).acconti.interesseRateMensile, l, 2)} interest a month.`),
       sources: T(l, 'D.P.R. 322/1998 art. 8; TU versamenti art. 10.', 'Decree 322/1998 art. 8; Legislative Decree 33/2025 art. 10.'),
     };
   },

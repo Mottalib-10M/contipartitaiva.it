@@ -3,7 +3,7 @@ import { T, data, EX, giornoFeld, meseFeld, annoFeld, annoDe, isoDa, type L } fr
 import type { MiniSpec } from '../mini-types';
 /** Fattura elettronica : dernier jour pour l'envoyer au SdI (art. 21 c. 4 DPR 633/72). */
 export default (l: L): MiniSpec => ({
-  title: T(l, 'Entro quando inviare la fattura al SdI', 'When the e-invoice must reach the SdI'),
+  title: T(l, 'Entro quando inviare la fattura elettronica', 'When the e-invoice must be sent'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
   exemple: (v) => T(l, `Esempio: lavoro consegnato il ${data(isoDa(v), l)}`, `Example: work delivered on ${data(isoDa(v), l)}`),
   inputs: [

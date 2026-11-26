@@ -1,8 +1,7 @@
-import { J } from '../engine';
 import { T, data, meseNome, type L } from './_kit';
-import { isoDe, proroga } from '../engine';
+import { isoDe, proroga, scadenzaMese } from '../engine';
 import type { MiniSpec } from '../mini-types';
-/** Modello F24 : code tributo, année de référence, échéance. shortcut: codes lus sur les tables de l'Agenzia en extrait, à relire chaque année. */
+/** Modello F24 : code tributo, année de référence, échéance. Codes relus le 2026-11-26 : 4001, 4033, 4034, 1792, 1790, 1791 (istruzioni Redditi PF 2026, fasc. 1 §7), 1040 et 6099 (pages « come e quando si versa » de l'Agenzia). À relire chaque année. */
 const VOCI = [
   { it: 'Saldo IRPEF', en: 'IRPEF balance', codice: '4001', rif: -1, scad: [6, 30] },
   { it: 'Primo acconto IRPEF', en: 'First IRPEF instalment', codice: '4033', rif: 0, scad: [6, 30] },
@@ -16,7 +15,7 @@ const VOCI = [
 export default (l: L): MiniSpec => ({
   title: T(l, 'Cosa scrivere nell’F24', 'What to write on the F24'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
-  exemple: (v) => T(l, `Esempio: ${VOCI[v.voce - 1].it.toLowerCase()} nel ${v.anno}`, `Example: ${VOCI[v.voce - 1].en.toLowerCase()} in ${v.anno}`),
+  exemple: (v) => T(l, `Esempio: «${VOCI[v.voce - 1].it}» nel ${v.anno}`, `Example: “${VOCI[v.voce - 1].en}” in ${v.anno}`),
   inputs: [
     { id: 'voce', label: T(l, 'Cosa paghi?', 'What are you paying?'), def: 1, options: VOCI.map((x, i) => ({ value: String(i + 1), label: T(l, x.it, x.en) })) },
     { id: 'mese', label: T(l, 'Mese in cui hai pagato il professionista', 'Month you paid the professional'), def: 3, options: Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: meseNome(i + 1, l) })), showIf: (v) => v.voce === 7 },
@@ -26,13 +25,13 @@ export default (l: L): MiniSpec => ({
     const x = VOCI[Math.min(VOCI.length, Math.max(1, Math.round(v.voce))) - 1];
     const a = v.anno === 2027 ? 2027 : 2026;
     let scad: string, rif = String(a + x.rif);
-    if (x.codice === '1040') { const m = Math.round(v.mese || 1); scad = proroga(m === 12 ? isoDe(a + 1, 1, J(a).termini.versamentoGiorno) : isoDe(a, m + 1, J(a).termini.versamentoGiorno)); rif = `${String(m).padStart(2, '0')}/${a}`; }
+    if (x.codice === '1040') { const m = Math.round(v.mese || 1); scad = m === 12 ? scadenzaMese(a + 1, 1, a) : scadenzaMese(a, m + 1, a); rif = `${String(m).padStart(2, '0')}/${a}`; }
     else scad = proroga(isoDe(a, x.scad[0], x.scad[1]));
     return {
       head: [T(l, 'Codice tributo', 'Tax code'), x.codice],
-      rows: [[T(l, 'Anno di riferimento da scrivere', 'Reference year to write'), rif], [T(l, 'Sezione', 'Section'), T(l, 'Erario', 'Erario (Treasury)')], [T(l, 'Scadenza', 'Due date'), data(scad, l)]],
+      rows: [[T(l, 'Anno di riferimento da scrivere', 'Reference year to write'), rif], [T(l, 'Sezione', 'Section'), T(l, 'Erario (imposte dello Stato)', 'Erario (Treasury)')], [T(l, 'Scadenza', 'Due date'), data(scad, l)]],
       note: T(l, 'Il saldo si riferisce all’anno prima, gli acconti all’anno in corso.', 'The balance refers to the previous year, instalments to the current year.'),
-      sources: T(l, 'Tabelle dei codici tributo dell’Agenzia delle Entrate; TU versamenti artt. 8 e 72.', 'Revenue Agency tax-code tables; Legislative Decree 33/2025 arts. 8 and 72.'),
+      sources: T(l, 'Agenzia delle Entrate, istruzioni Redditi PF 2026 e schede sui versamenti F24.', 'Revenue Agency, 2026 Redditi PF instructions and F24 payment pages.'),
     };
   },
 });

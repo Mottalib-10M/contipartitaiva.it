@@ -22,7 +22,7 @@ export default defineGuide({
     title: 'Aprire partita IVA 2026: entro quando e come si fa',
     description: 'Aprire la partita IVA nel 2026: termine di 30 giorni dall’inizio dell’attività, modello AA9/12 o Comunicazione unica, costi, codice ATECO e regime fiscale.',
     h1: 'Aprire la partita IVA: entro quando e come',
-    intro: 'Aprire partita IVA: inserisci il giorno in cui inizi a lavorare: il calcolatore ti dice l’ultimo giorno utile per la dichiarazione e quale strada seguire.',
+    intro: 'Aprire partita IVA: inserisci il giorno in cui inizi a lavorare e il calcolatore ti dice l’ultimo giorno utile per la dichiarazione e quale strada seguire.',
     resume: (H) => {
       const { v, inizio, fine } = d(H);
       return `<p>La partita IVA si apre con la dichiarazione di inizio attività, da presentare entro ${v.termini.inizioAttivita} giorni dal giorno in cui l’attività comincia davvero: il primo incarico, la prima vendita, l’apertura del locale. Se inizi il ${H.date(inizio)}, l’ultimo giorno utile è il ${H.date(fine)}. Il professionista e chi non deve iscriversi al Registro delle imprese usa il modello AA9/12, che può inviare da solo online dall’area riservata dell’Agenzia delle Entrate, senza costi, oppure tramite un intermediario. Artigiani, commercianti e imprese usano invece la Comunicazione unica al Registro delle imprese, che in un solo invio apre la partita IVA e comunica l’attività all’INPS e, se serve, all’INAIL. Nel modello si indicano il codice ATECO, il luogo dell’attività e il regime fiscale scelto, ordinario o forfettario. Il numero di partita IVA viene assegnato subito e va riportato su ogni fattura.</p>`;
@@ -36,7 +36,7 @@ ${H.table(['Chi sei', 'Modello', 'Dove'], [
   ['Professionista, con o senza albo', 'AA9/12', 'Area riservata dell’Agenzia o intermediario'],
   ['Artigiano, commerciante, impresa individuale', 'Comunicazione unica', 'Registro delle imprese della Camera di commercio'],
 ], undefined, ['l', 'l', 'l'])}
-<p>Con il modello AA9/12 l’apertura è gratuita. La Comunicazione unica ha invece costi di segreteria e bollo e fa partire il diritto camerale annuo; questi importi non li abbiamo riletti sulle fonti ufficiali e non li riportiamo.</p>
+<p>Con il modello AA9/12 l’apertura è gratuita. La Comunicazione unica ha invece costi di segreteria e bollo e fa partire il diritto camerale annuo: gli importi li indica la tua Camera di commercio.</p>
 <h2>Cosa decidere prima di inviare</h2>
 <p>Tre scelte vanno fatte nel modello. La prima è il ${H.a('codice-ateco', 'codice ATECO')}, che descrive l’attività e, nel forfettario, fissa il coefficiente di redditività. La seconda è il regime: il forfettario (${H.src('l190', 'legge 190/2014')}) si sceglie barrando la casella apposita, se rispetti i requisiti; altrimenti sei in ordinario. La terza è il domicilio fiscale dell’attività, che può essere casa tua. Il tipo di partita IVA e la previdenza giusta sono spiegati in ${H.a('partita-iva', 'quale partita IVA aprire')}.</p>
 <h2>Dopo l’apertura</h2>
@@ -58,7 +58,7 @@ ${H.table(['Chi sei', 'Modello', 'Dove'], [
     title: 'Aprire partita IVA 2026: how to open one and by when',
     description: 'Opening an Italian VAT number in 2026: the 30-day deadline from the start of work, form AA9/12 or Comunicazione unica, costs, ATECO code and tax regime.',
     h1: 'Opening an Italian VAT number: by when and how (aprire partita IVA)',
-    intro: 'Aprire partita IVA: enter the day you start working: the calculator gives the last day for your start-of-business notice and the route to follow.',
+    intro: 'Aprire partita IVA: enter the day you start working and the calculator gives the last day for your start-of-business notice and the route to follow.',
     resume: (H) => {
       const { v, inizio, fine } = d(H);
       return `<p>You open an Italian VAT number (partita IVA) with a start-of-business notice, filed within ${v.termini.inizioAttivita} days of the day the activity really begins: the first assignment, the first sale, the opening of premises. If you start on ${H.date(inizio)}, the last day is ${H.date(fine)}. Professionals and anyone not required to join the Business Register use form AA9/12, which they can send themselves online from the Revenue Agency’s reserved area, free of charge, or through an intermediary. Craftsmen, traders and businesses use the Comunicazione unica to the Business Register instead, which in one filing opens the VAT number and notifies INPS and, where needed, INAIL. The form states the ATECO activity code, the place of business and the chosen tax regime, ordinary or flat-rate. The VAT number is issued at once and must appear on every invoice.</p>`;
@@ -72,7 +72,7 @@ ${H.table(['Who you are', 'Form', 'Where'], [
   ['Professional, regulated or not', 'AA9/12', 'Agency reserved area or an intermediary'],
   ['Craftsman, trader, sole business', 'Comunicazione unica', 'Business Register at the Chamber of Commerce'],
 ], undefined, ['l', 'l', 'l'])}
-<p>Opening with form AA9/12 is free. The Comunicazione unica carries filing and stamp fees and triggers the yearly chamber of commerce fee; we have not reread these amounts at official sources and do not quote them.</p>
+<p>Opening with form AA9/12 is free. The Comunicazione unica carries filing and stamp fees and triggers the yearly chamber of commerce fee: your chamber of commerce gives the amounts.</p>
 <h2>What to decide before filing</h2>
 <p>The form needs three choices. The first is the ${H.a('codice-ateco', 'ATECO code')}, describing the activity and, under the flat-rate scheme, setting the profitability coefficient. The second is the regime: the flat-rate scheme (${H.src('l190', 'Law 190/2014')}) is chosen by ticking the relevant box, if you meet the conditions; otherwise you are under the ordinary regime. The third is the business’s tax address, which can be your home. Which VAT number and pension scheme you need is explained in ${H.a('partita-iva', 'which VAT number to open')}.</p>
 <h2>After opening</h2>

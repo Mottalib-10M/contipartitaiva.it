@@ -26,14 +26,16 @@ function pasqua(y: number) {
   const mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
   return iso(D(y, mese, giorno));
 }
-/** Fêtes nationales (L. 260/1949 et suivantes). shortcut: 4 octobre non compté (rétablissement à vérifier), aucune échéance du site n'y tombe. */
+/** Fêtes nationales (L. 260/1949 art. 2, texte en vigueur au 1/1/2026 lu sur normattiva le 2026-11-26 : le 4 octobre y figure). */
 export function festivi(y: number): string[] {
-  const fissi = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
+  const fissi = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '10-04', '11-01', '12-08', '12-25', '12-26'];
   return [...fissi.map((md) => `${y}-${md}`), addGiorni(pasqua(y), 1)];
 }
 export const lavorativo = (s: string) => { const d = new Date(s + 'T00:00:00Z').getUTCDay(); return d !== 0 && d !== 6 && !festivi(+s.slice(0, 4)).includes(s); };
 /** Échéance qui tombe un samedi ou un jour férié : premier jour ouvrable suivant (TU versamenti art. 8 c. 1). */
 export const proroga = (s: string) => { let x = s; while (!lavorativo(x)) x = addGiorni(x, 1); return x; };
+/** Versamento mensile : il 16 ; quelli che scadono dal 1° al 20 agosto si pagano entro il 20 (istruzioni Redditi PF 2026 §7 ; TU versamenti art. 11). */
+export const scadenzaMese = (y: number, m: number, anno: Anno) => { const t = J(anno).termini; return proroga(isoDe(y, m, m === 8 ? t.agostoGiorno : t.versamentoGiorno)); };
 
 /* ---------------------------------------------------------------- INPS Gestione separata */
 export type CategoriaGS = 'senzaCassa' | 'altraCopertura';
@@ -126,20 +128,22 @@ export function terminiFattura(dataOperazione: string, tipo: 'immediata' | 'diff
   const [y, m] = dataOperazione.split('-').map(Number);
   return { ultimoGiorno: m === 12 ? isoDe(y + 1, 1, t.differitaGiorno) : isoDe(y, m + 1, t.differitaGiorno) };
 }
-/** Bollo virtuale sulle e-fatture : 2 € per fattura senza IVA oltre 77,47 € ; scadenze trimestrali con rinvio sotto 5.000 € (DM 17/6/2014 art. 6). */
+/** Bollo virtuale sulle e-fatture : 2 € per fattura senza IVA oltre 77,47 € ; scadenze trimestrali con rinvio sotto 5.000 € (DM 17/6/2014 art. 6 ; DL 124/2019 art. 17 c. 1-bis ; guida dell'Agenzia, giugno 2026). */
 export function bolloTrimestri(fatture: number[], anno: number) {
   const b = J(annoDi(anno)).bollo;
   const imp = fatture.map((n) => c2(Math.max(0, Math.round(n)) * b.importo));
   const base = [isoDe(anno, 5, 31), isoDe(anno, 9, 30), isoDe(anno, 11, 30), isoDe(anno + 1, 2, new Date(Date.UTC(anno + 1, 2, 0)).getUTCDate())];
   const scad = [...base];
-  if (imp[0] <= b.sogliaRinvio) scad[0] = base[1];
-  if (imp[0] + imp[1] <= b.sogliaRinvio) { scad[0] = base[2]; scad[1] = base[2]; }
+  // « inferiore a 5.000 euro » (DL 124/2019 art. 17 c. 1-bis) : strictement inférieur.
+  if (imp[0] < b.sogliaRinvio) scad[0] = base[1];
+  if (imp[0] + imp[1] < b.sogliaRinvio) { scad[0] = base[2]; scad[1] = base[2]; }
   const codici = ['2521', '2522', '2523', '2524'];
   return imp.map((importo, i) => ({ trimestre: i + 1, importo, scadenza: proroga(scad[i]), codice: codici[i] }));
 }
 
 /* ---------------------------------------------------------------- acconti e Redditi PF */
-/** Acconti IRPEF / sostitutiva : 100 % dell'imposta dell'anno prima (TU versamenti art. 72 c. 1) ; ISA e forfettari 50/50 (c. 4), altri 40/60 ; nulla fino a 51,65 € ; unica rata a novembre se la prima è sotto 103 €. */
+/** Acconti IRPEF / sostitutiva : 100 % dell'imposta dell'anno prima (TU versamenti art. 72 c. 1) ; ISA e forfettari 50/50 (c. 4), altri 40/60 ; nulla fino a 51,65 € ; unica rata a novembre se la prima « non supera euro 103 » (DPR 435/2001 art. 17 c. 3).
+ *  Le istruzioni Redditi PF 2026 danno la stessa regola in totale (unica soluzione sotto 257,52 €, il cui 40 % è 103 €) ; per chi versa 50/50 si tiene la lettera della legge, più prudente. */
 export function acconti(imposta: number, isa: boolean, annoVersamento: Anno) {
   const a = J(annoVersamento).acconti;
   const tot = c2(pos(imposta) * a.quota);
@@ -147,7 +151,7 @@ export function acconti(imposta: number, isa: boolean, annoVersamento: Anno) {
   if (tot <= a.sogliaNessuno) return { dovuto: false, primo: 0, secondo: 0, giugno, novembre, unica: false, totale: 0 };
   const [q1] = isa ? a.isa : a.altri;
   let primo = c2(tot * q1);
-  const unica = primo < a.sogliaPrimaRata;
+  const unica = primo <= a.sogliaPrimaRata;
   if (unica) primo = 0;
   return { dovuto: true, primo, secondo: c2(tot - primo), giugno, novembre, unica, totale: tot };
 }
@@ -157,17 +161,22 @@ export function calendarioRedditi(anno: Anno) {
   const giugno = proroga(isoDe(anno, 6, 30));
   return { saldo: giugno, saldoMaggiorato: proroga(addGiorni(isoDe(anno, 6, 30), 30)), maggiorazione: a.maggiorazioneDifferimento, invio: proroga(isoDe(anno, 10, 31)), secondoAcconto: proroga(isoDe(anno, 11, 30)) };
 }
-/** Rate mensili di pari importo con interessi (TU versamenti art. 10) : il 16 di ogni mese, ultima entro il 16 dicembre. */
+/** Rate mensili di pari importo (TU versamenti art. 10) : il 16 di ogni mese (20 agosto), ultima entro il 16 dicembre.
+ *  Interessi al 4 % annuo, metodo commerciale (DM 21/5/2009 art. 5 ; istruzioni Redditi PF 2026 §7) : la seconda rata in proporzione
+ *  ai giorni dalla prima (0,18 % dal 30 giugno o dal 30 luglio, 0,33 % dal 16 marzo), poi 0,33 % in più per ogni mese. */
 export function piano(importo: number, rate: number, primaScadenza: string, anno: Anno) {
   const a = J(anno).acconti;
   const [y, m] = primaScadenza.split('-').map(Number);
   const maxRate = 12 - m + 1;
   const n = Math.max(1, Math.min(Math.round(rate), maxRate));
   const quota = c2(pos(importo) / n);
+  const giorni = ((J(anno).termini.versamentoGiorno - Math.min(30, Number(primaScadenza.slice(8)))) % 30 + 30) % 30 || 30;
+  const primoTasso = Math.round((a.interesseAnnuo * giorni / 360) * 10000) / 10000;
   return Array.from({ length: n }, (_, i) => {
-    const data = i === 0 ? primaScadenza : proroga(isoDe(y, m + i, J(anno).termini.versamentoGiorno));
-    const interessi = c2(quota * a.interesseRateMensile * i);
-    return { n: i + 1, data, quota, interessi, totale: c2(quota + interessi) };
+    const data = i === 0 ? primaScadenza : scadenzaMese(y, m + i, anno);
+    const tasso = i === 0 ? 0 : primoTasso + a.interesseRateMensile * (i - 1);
+    const interessi = c2(quota * tasso);
+    return { n: i + 1, data, quota, tasso, interessi, totale: c2(quota + interessi) };
   });
 }
 /** Dichiarazione IVA annuale (anno d'imposta `anno`) : invio dal 1° febbraio al 30 aprile dell'anno dopo, saldo il 16 marzo (DPR 322/98 art. 8). */

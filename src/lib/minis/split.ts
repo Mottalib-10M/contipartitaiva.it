@@ -1,4 +1,4 @@
-import { splitPayment } from '../engine';
+import { splitPayment, J } from '../engine';
 import { T, eur, EX, siNo, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Split payment (art. 17-ter DPR 633/72). */
@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Esempio: fattura da ${eur(v.imponibile, l)} + IVA a un Comune`, `Example: a ${eur(v.imponibile, l)} + VAT invoice to a municipality`),
   inputs: [
     { id: 'imponibile', label: T(l, 'Imponibile della fattura', 'Invoice taxable amount'), def: EX.compenso, unit: '€', max: 100000000 },
-    { id: 'pa', label: T(l, 'Il cliente è una PA o una società pubblica?', 'Is the client a public body or public company?'), def: 1, options: siNo(l) },
+    { id: 'pa', label: T(l, 'Il cliente è una pubblica amministrazione o una società pubblica?', 'Is the client a public body or public company?'), def: 1, options: siNo(l) },
     { id: 'ritenuta', label: T(l, 'Sei un professionista con ritenuta d’acconto?', 'Are you a professional subject to withholding?'), def: 0, options: siNo(l) },
     { id: 'forf', label: T(l, 'Sei in regime forfettario?', 'Are you in the flat-rate scheme?'), def: 0, options: siNo(l), avance: true },
   ],
@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
       ],
       alert: v.pa && v.ritenuta ? T(l, 'Con la ritenuta d’acconto lo split payment non si applica: incassi l’IVA e la versi tu.', 'With withholding, split payment does not apply: you collect the VAT and pay it yourself.') : undefined,
       note: T(l, 'In fattura scrivi «scissione dei pagamenti, art. 17-ter DPR 633/72».', 'On the invoice write “scissione dei pagamenti, art. 17-ter DPR 633/72”.'),
-      sources: T(l, 'D.P.R. 633/1972 art. 17-ter; TU IVA art. 65; Decisione (UE) 2023/1552.', 'Decree 633/1972 art. 17-ter; consolidated VAT code art. 65; Decision (EU) 2023/1552.'),
+      sources: T(l, 'D.P.R. 633/1972 art. 17-ter; TU IVA art. 65; Decisione ' + J(2026).splitPayment.decisione + '.', 'Decree 633/1972 art. 17-ter; consolidated VAT code art. 65; Decision ' + J(2026).splitPayment.decisione.replace('UE', 'EU') + '.'),
     };
   },
 });

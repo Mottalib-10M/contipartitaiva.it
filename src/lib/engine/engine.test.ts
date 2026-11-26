@@ -94,6 +94,21 @@ describe('Scadenze', () => {
     expect(p[1].data).toBe('2026-07-16');
     expect(p[6].data).toBe('2026-12-16');
     expect(M.piano(1200, 12, '2026-06-30', 2026)).toHaveLength(7);
+    // Relecture 2026-11-26, istruzioni Redditi PF 2026 §7 : 0,18 % ; 0,51 ; 0,84 ; 1,17 ; 1,50 ; 1,83, rata di agosto il 20.
+    expect(p.map((x) => +(x.tasso * 100).toFixed(2))).toEqual([0, 0.18, 0.51, 0.84, 1.17, 1.5, 1.83]);
+    expect(p[2].data).toBe('2026-08-20');
+    // Saldo IVA dal 16 marzo : 0,33 % al mese, 10 rate al massimo (scheda dell'Agenzia « come e quando si versa »).
+    const iva = M.piano(1000, 12, '2027-03-16', 2027);
+    expect(iva).toHaveLength(10); expect(+(iva[1].tasso * 100).toFixed(2)).toBe(0.33); expect(+(iva[2].tasso * 100).toFixed(2)).toBe(0.66);
+  });
+  it('relecture 2026-11-26 : soglie e festività lette sulla fonte', () => {
+    expect(M.lavorativo('2027-10-04')).toBe(false); // San Francesco, festa nazionale dal 2026 (L. 260/1949 art. 2)
+    expect(M.acconti(257, false, 2026).unica).toBe(true); // 40 % = 102,80 : non supera 103
+    expect(M.acconti(258, false, 2026).unica).toBe(false);
+    expect(M.bolloTrimestri([2500, 0, 0, 0], 2026)[0].scadenza).toBe('2026-06-01'); // 5.000 € non è « inferiore a 5.000 »
+    expect(M.J(2026).forfettario.sogliaDipendente).toBe(35000); // L. 207/2024 art. 1 c. 12 : anni 2025 e 2026
+    expect(M.J(2027).forfettario.sogliaDipendente).toBe(30000);
+    expect(M.J(2026).splitPayment.autorizzatoFino).toBe('2029-06-30'); // decisione (UE) 2026/1728
   });
   it('30 giorni, VIES', () => {
     expect(M.termine30('2026-01-10', 2026)).toBe('2026-02-09');
