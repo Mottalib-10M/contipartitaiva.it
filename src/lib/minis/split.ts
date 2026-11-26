@@ -22,7 +22,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'IVA in fattura (22%)', 'VAT on the invoice (22%)'), eur(s.iva, l)],
       ],
       alert: v.pa && v.ritenuta ? T(l, 'Con la ritenuta d’acconto lo split payment non si applica: incassi l’IVA e la versi tu.', 'With withholding, split payment does not apply: you collect the VAT and pay it yourself.') : undefined,
-      note: T(l, 'In fattura scrivi «scissione dei pagamenti, art. 17-ter DPR 633/72».', 'On the invoice write “scissione dei pagamenti, art. 17-ter DPR 633/72”.'),
+      note: T(l, 'In fattura scrivi «scissione dei pagamenti».', 'On the invoice write “scissione dei pagamenti”.'),
       sources: T(l, 'D.P.R. 633/1972 art. 17-ter; TU IVA art. 65; Decisione ' + J(2026).splitPayment.decisione + '.', 'Decree 633/1972 art. 17-ter; consolidated VAT code art. 65; Decision ' + J(2026).splitPayment.decisione.replace('UE', 'EU') + '.'),
     };
   },

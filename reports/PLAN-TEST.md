@@ -23,7 +23,7 @@ bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
   --langue=it-IT --site=contipartitaiva.it \
   /it/ /it/costi-partita-iva/ /it/prestazione-occasionale/ /it/gestione-separata-inps/ /it/ritenuta-d-acconto/ /it/tasse-partita-iva/ \
   --neuf '/it/|cliquer=[data-boutons] button:nth-of-type(1)' '/it/costi-partita-iva/|taper=#outil-costi-ricavi=54000|taper=#outil-costi-spese=9000' \
-  --neuf '/it/prestazione-occasionale/|taper=#outil-occasionale-compenso=800|taper=#outil-occasionale-prima=4600' \
+  --neuf '/it/prestazione-occasionale/|taper=#outil-occasionale-ricevuta=800|taper=#outil-occasionale-prima=4600' \
   --neuf '/it/gestione-separata-inps/|taper=#outil-gs-reddito=14000|choisir=#outil-gs-altra=1'
 ```
 

@@ -6,15 +6,15 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Calcola il netto della ricevuta occasionale', 'Work out the net of your occasional-work receipt'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
-  exemple: (v) => T(l, `Esempio: ricevuta da ${eur(v.compenso, l)}, già ${eur(v.prima, l)} incassati quest’anno`, `Example: a ${eur(v.compenso, l)} receipt, ${eur(v.prima, l)} already received this year`),
+  exemple: (v) => T(l, `Esempio: ricevuta da ${eur(v.ricevuta, l)}, già ${eur(v.prima, l)} incassati quest’anno`, `Example: a ${eur(v.ricevuta, l)} receipt, ${eur(v.prima, l)} already received this year`),
   inputs: [
-    { id: 'compenso', label: T(l, 'Compenso lordo di questa ricevuta', 'Gross fee on this receipt'), def: EX.occasionaleCompenso, unit: '€', max: 1000000 },
+    { id: 'ricevuta', label: T(l, 'Compenso lordo di questa ricevuta', 'Gross fee on this receipt'), def: EX.occasionaleCompenso, unit: '€', max: 1000000 },
     { id: 'prima', label: T(l, 'Compensi occasionali già incassati quest’anno', 'Occasional fees already received this year'), def: EX.occasionaleCumulo, unit: '€', max: 1000000 },
     { id: 'sostituto', label: T(l, 'Il committente è un’impresa, un professionista o un ente?', 'Is the client a business, a professional or a public body?'), def: 1, options: siNo(l) },
     { id: 'altra', label: T(l, 'Sei pensionato o hai già un’altra previdenza obbligatoria?', 'Are you retired or already in another compulsory scheme?'), def: 0, options: siNo(l), avance: true },
   ],
   run: (v) => {
-    const o = occasionale({ compenso: v.compenso, cumuloPrima: v.prima, sostituto: !!v.sostituto, altraCopertura: !!v.altra, anno: 2026 });
+    const o = occasionale({ compenso: v.ricevuta, cumuloPrima: v.prima, sostituto: !!v.sostituto, altraCopertura: !!v.altra, anno: 2026 });
     return {
       head: [T(l, 'Ti resta in tasca', 'You keep'), eur(o.netto, l)],
       rows: [

@@ -4,9 +4,9 @@ import type { Helpers } from '../lib/guide-types';
 const ej = (H: Helpers) => {
   const v = H.M.J(2026);
   const ex = H.P.exemple.valeurs;
-  const mar = H.M.terminiFattura(H.M.isoDe(2026, ex.mese, 1), 'differita', 2026);
+  const mar = H.M.terminiFattura(H.M.isoDe(2026, ex.meseOperazione, 1), 'differita', 2026);
   const dic = H.M.terminiFattura(H.M.isoDe(2026, 12, 1), 'differita', 2026);
-  const versIva = H.M.proroga(H.M.isoDe(2026, ex.mese + 1, v.termini.versamentoGiorno));
+  const versIva = H.M.proroga(H.M.isoDe(2026, ex.meseOperazione + 1, v.termini.versamentoGiorno));
   const f = H.M.fattura({ compenso: ex.compenso, rivalsa: !!ex.rivalsa, aliquotaIva: v.iva.ordinaria, sostituto: true, forfettario: false, anno: 2026 });
   return { v, ex, mar, dic, versIva, f };
 };

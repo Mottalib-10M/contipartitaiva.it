@@ -1,12 +1,12 @@
 import { termine30 } from '../engine';
-import { T, data, giornoFeld, meseFeld, annoFeld, annoDe, isoDa, siNo, type L } from './_kit';
+import { T, data, EX, giornoFeld, meseFeld, annoFeld, annoDe, isoDa, siNo, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Apertura : dichiarazione di inizio attività entro 30 giorni (art. 35 DPR 633/72). */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Entro quando aprire la partita IVA', 'Deadline to open your VAT number'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
   exemple: (v) => T(l, `Esempio: primo lavoro il ${data(isoDa(v), l)}`, `Example: first job on ${data(isoDa(v), l)}`),
-  inputs: [giornoFeld(l, 10, T(l, 'Giorno di inizio dell’attività', 'Day the activity starts')), meseFeld(l, 1), { id: 'impresa', label: T(l, 'Sei artigiano o commerciante?', 'Are you a craftsman or trader?'), def: 0, options: siNo(l) }, annoFeld(l)],
+  inputs: [giornoFeld(l, 10, T(l, 'Giorno di inizio dell’attività', 'Day the activity starts')), meseFeld(l, EX.meseApertura), { id: 'impresa', label: T(l, 'Sei artigiano o commerciante?', 'Are you a craftsman or trader?'), def: 0, options: siNo(l) }, annoFeld(l)],
   run: (v) => {
     const inizio = isoDa(v);
     const fine = termine30(inizio, annoDe(v));

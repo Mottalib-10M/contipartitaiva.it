@@ -1,12 +1,12 @@
 import { termine30, calendarioIva, calendarioRedditi, annoDi } from '../engine';
-import { T, data, giornoFeld, meseFeld, annoFeld, annoDe, isoDa, type L } from './_kit';
+import { T, data, EX, giornoFeld, meseFeld, annoFeld, annoDe, isoDa, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Chiusura : 30 jours + dernières échéances. */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Entro quando chiudere la partita IVA', 'Deadline to close your VAT number'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
   exemple: (v) => T(l, `Esempio: ultimo giorno di attività il ${data(isoDa(v), l)}`, `Example: last day of business on ${data(isoDa(v), l)}`),
-  inputs: [giornoFeld(l, 31, T(l, 'Giorno di cessazione', 'Day you stop')), meseFeld(l, 12), annoFeld(l)],
+  inputs: [giornoFeld(l, 31, T(l, 'Giorno di cessazione', 'Day you stop')), meseFeld(l, EX.meseChiusura), annoFeld(l)],
   run: (v) => {
     const a = annoDe(v), fine = isoDa(v);
     const iva = calendarioIva(a), red = calendarioRedditi(annoDi(a + 1));

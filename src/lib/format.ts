@@ -14,7 +14,7 @@ const cache = new Map<string, Intl.NumberFormat>();
 function nf(opts: Intl.NumberFormatOptions, lang?: string): Intl.NumberFormat {
   const tag = localeDe(lang);
   const k = tag + JSON.stringify(opts);
-  if (!cache.has(k)) cache.set(k, new Intl.NumberFormat(tag, opts));
+  if (!cache.has(k)) cache.set(k, new Intl.NumberFormat(tag, { useGrouping: 'always', ...opts } as Intl.NumberFormatOptions) /* it-IT ne groupe pas les nombres de 4 chiffres : « 5000 € » à côté de « 12.513,60 € » */);
   return cache.get(k)!;
 }
 export function formatMoney(value: number, decimals = 0, lang?: string): string {

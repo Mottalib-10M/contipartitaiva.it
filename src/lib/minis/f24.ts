@@ -1,4 +1,4 @@
-import { T, data, meseNome, type L } from './_kit';
+import { T, data, EX, meseNome, type L } from './_kit';
 import { isoDe, proroga, scadenzaMese } from '../engine';
 import type { MiniSpec } from '../mini-types';
 /** Modello F24 : code tributo, année de référence, échéance. Codes relus le 2026-11-26 : 4001, 4033, 4034, 1792, 1790, 1791 (istruzioni Redditi PF 2026, fasc. 1 §7), 1040 et 6099 (pages « come e quando si versa » de l'Agenzia). À relire chaque année. */
@@ -18,7 +18,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Esempio: «${VOCI[v.voce - 1].it}» nel ${v.anno}`, `Example: “${VOCI[v.voce - 1].en}” in ${v.anno}`),
   inputs: [
     { id: 'voce', label: T(l, 'Cosa paghi?', 'What are you paying?'), def: 1, options: VOCI.map((x, i) => ({ value: String(i + 1), label: T(l, x.it, x.en) })) },
-    { id: 'mese', label: T(l, 'Mese in cui hai pagato il professionista', 'Month you paid the professional'), def: 3, options: Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: meseNome(i + 1, l) })), showIf: (v) => v.voce === 7 },
+    { id: 'mese', label: T(l, 'Mese in cui hai pagato il professionista', 'Month you paid the professional'), def: EX.meseOperazione, options: Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: meseNome(i + 1, l) })), showIf: (v) => v.voce === 7 },
     { id: 'anno', label: T(l, 'Anno del pagamento', 'Year of payment'), def: 2026, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
   ],
   run: (v) => {

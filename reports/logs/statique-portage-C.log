@@ -1,0 +1,160 @@
+
+> contipartitaiva.it@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> contipartitaiva.it@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+22:40:00 [types] Generated 77ms
+22:40:00 [build] output: "static"
+22:40:00 [build] mode: "static"
+22:40:00 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/contipartitaiva.it/dist/
+22:40:00 [build] Collecting build info...
+22:40:00 [build] ✓ Completed in 132ms.
+22:40:00 [build] Building static entrypoints...
+22:40:08 [vite] ✓ built in 7.92s
+22:40:12 [vite] ✓ built in 3.47s
+22:40:12 [build] Rearranging server assets...
+
+ generating static routes 
+22:40:12   ├─ /404.html (+100ms) 
+22:40:12   ├─ /embed/calcolatore-adempimenti/index.html (+61ms) 
+22:40:12   ├─ /embed/obligations-calculator/index.html (+8ms) 
+22:40:12   ├─ /en/about/index.html (+9ms) 
+22:40:12   ├─ /en/contact/index.html (+7ms) 
+22:40:12   ├─ /en/cookies/index.html (+5ms) 
+22:40:12   ├─ /en/editorial-policy/index.html (+5ms) 
+22:40:12   ├─ /en/legal-notice/index.html (+15ms) 
+22:40:12   ├─ /en/method/index.html (+55ms) 
+22:40:12   ├─ /en/privacy/index.html (+5ms) 
+22:40:12   ├─ /en/widget/index.html (+9ms) 
+22:40:12   ├─ /en/italian-e-invoice-deadline/index.html (+35ms) 
+22:40:12   ├─ /en/inps-separate-scheme-contributions/index.html (+17ms) 
+22:40:12   ├─ /en/f24-payment-form/index.html (+57ms) 
+22:40:12   ├─ /en/which-vat-number/index.html (+10ms) 
+22:40:12   ├─ /en/italian-reverse-charge/index.html (+9ms) 
+22:40:12   ├─ /en/open-vat-number/index.html (+6ms) 
+22:40:12   ├─ /en/simplified-f24-form/index.html (+9ms) 
+22:40:12   ├─ /en/italian-deferred-invoice/index.html (+7ms) 
+22:40:12   ├─ /en/inps-separate-scheme-registration/index.html (+6ms) 
+22:40:12   ├─ /en/italian-split-payment/index.html (+6ms) 
+22:40:12   ├─ /en/e-invoice-stamp-duty/index.html (+7ms) 
+22:40:12   ├─ /en/ateco-code/index.html (+6ms) 
+22:40:12   ├─ /en/pay-f24-online/index.html (+5ms) 
+22:40:12   ├─ /en/italian-eu-vat-number-vies/index.html (+5ms) 
+22:40:12   ├─ /en/occasional-work-receipt/index.html (+179ms) 
+22:40:12   ├─ /en/vat-number-costs-set-aside/index.html (+36ms) 
+22:40:12   ├─ /en/italian-annual-vat-return/index.html (+19ms) 
+22:40:12   ├─ /en/vat-number-and-employment/index.html (+11ms) 
+22:40:12   ├─ /en/italian-withholding-tax-invoice/index.html (+28ms) 
+22:40:12   ├─ /en/tax-instalments-vat-number/index.html (+15ms) 
+22:40:12   ├─ /en/close-vat-number/index.html (+8ms) 
+22:40:12   ├─ /en/redditi-pf-income-tax-return/index.html (+9ms) 
+22:40:12   ├─ /en/italian-receipt-which-document/index.html (+5ms) 
+22:40:12   ├─ /en/index.html (+11ms) 
+22:40:13   ├─ /it/chi-siamo/index.html (+6ms) 
+22:40:13   ├─ /it/contatti/index.html (+15ms) 
+22:40:13   ├─ /it/cookie/index.html (+3ms) 
+22:40:13   ├─ /it/metodo/index.html (+5ms) 
+22:40:13   ├─ /it/note-legali/index.html (+4ms) 
+22:40:13   ├─ /it/politica-editoriale/index.html (+3ms) 
+22:40:13   ├─ /it/privacy/index.html (+4ms) 
+22:40:13   ├─ /it/widget/index.html (+4ms) 
+22:40:13   ├─ /it/fattura-elettronica/index.html (+7ms) 
+22:40:13   ├─ /it/gestione-separata-inps/index.html (+120ms) 
+22:40:13   ├─ /it/modello-f24/index.html (+11ms) 
+22:40:13   ├─ /it/partita-iva/index.html (+7ms) 
+22:40:13   ├─ /it/reverse-charge/index.html (+7ms) 
+22:40:13   ├─ /it/aprire-partita-iva/index.html (+34ms) 
+22:40:13   ├─ /it/f24-semplificato/index.html (+16ms) 
+22:40:13   ├─ /it/fattura-differita/index.html (+6ms) 
+22:40:13   ├─ /it/iscrizione-gestione-separata/index.html (+4ms) 
+22:40:13   ├─ /it/split-payment/index.html (+27ms) 
+22:40:13   ├─ /it/bollo-fattura-elettronica/index.html (+22ms) 
+22:40:13   ├─ /it/codice-ateco/index.html (+24ms) 
+22:40:13   ├─ /it/pagare-f24-online/index.html (+17ms) 
+22:40:13   ├─ /it/partita-iva-comunitaria/index.html (+7ms) 
+22:40:13   ├─ /it/prestazione-occasionale/index.html (+10ms) 
+22:40:13   ├─ /it/costi-partita-iva/index.html (+12ms) 
+22:40:13   ├─ /it/dichiarazione-iva/index.html (+8ms) 
+22:40:13   ├─ /it/partita-iva-e-lavoro-dipendente/index.html (+5ms) 
+22:40:13   ├─ /it/ritenuta-d-acconto/index.html (+6ms) 
+22:40:13   ├─ /it/tasse-partita-iva/index.html (+24ms) 
+22:40:13   ├─ /it/chiudere-partita-iva/index.html (+65ms) 
+22:40:13   ├─ /it/modello-redditi-pf/index.html (+13ms) 
+22:40:13   ├─ /it/ricevuta-fiscale/index.html (+5ms) 
+22:40:13   ├─ /it/index.html (+34ms) 
+22:40:13   ├─ /index.html (+9ms) 
+22:40:13 ✓ Completed in 1.48s.
+
+22:40:13 [build] ✓ Completed in 13.15s.
+22:40:13 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+22:40:13 [build] 68 page(s) built in 13.39s
+22:40:13 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 7 page(s)
+typo-nbsp: 12 décimale(s) passée(s) à la virgule
+typo-nbsp: 12 tiret(s) cadratin remplacé(s) par une virgule
+check-snippets : 52 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/contipartitaiva.it
+
+
+ Test Files  8 passed (8)
+      Tests  164 passed (164)
+   Start at  22:40:26
+   Duration  1.98s (transform 3.65s, setup 0ms, import 5.16s, tests 1.37s, environment 11ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 52 pages indexables, 0 à corriger
+
+. : 52 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 67 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 71 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 20 source(s) (20 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /en/ : liste courte réglée d'avance (home-adempimenti-anno) dans « adempimenti » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/close-vat-number/ : liste courte réglée d'avance (outil-chiusura-anno) dans « chiusura » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/e-invoice-stamp-duty/ : liste courte réglée d'avance (outil-bollo-anno) dans « bollo » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/f24-payment-form/ : liste courte réglée d'avance (outil-f24-anno) dans « f24 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/inps-separate-scheme-registration/ : liste courte réglée d'avance (outil-iscrizione-tipo) dans « iscrizione » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-annual-vat-return/ : liste courte réglée d'avance (outil-dichIva-anno) dans « dichIva » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-deferred-invoice/ : liste courte réglée d'avance (outil-differita-anno) dans « differita » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-e-invoice-deadline/ : liste courte réglée d'avance (outil-fatturaTermini-anno) dans « fatturaTermini » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-e-invoice-deadline/ : liste courte réglée d'avance (outil-fatturaTermini-tipo) dans « fatturaTermini » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-eu-vat-number-vies/ : liste courte réglée d'avance (outil-vies-anno) dans « vies » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-eu-vat-number-vies/ : liste courte réglée d'avance (outil-vies-trimestre) dans « vies » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-receipt-which-document/ : liste courte réglée d'avance (outil-ricevuta-cliente) dans « ricevuta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-reverse-charge/ : liste courte réglée d'avance (outil-reverse-caso) dans « reverse » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/italian-withholding-tax-invoice/ : liste courte réglée d'avance (outil-ritenuta-anno) dans « ritenuta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/open-vat-number/ : liste courte réglée d'avance (outil-apertura-anno) dans « apertura » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/redditi-pf-income-tax-return/ : liste courte réglée d'avance (outil-redditi-anno) dans « redditi » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/tax-instalments-vat-number/ : liste courte réglée d'avance (outil-acconti-anno) dans « acconti » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/vat-number-and-employment/ : liste courte réglée d'avance (outil-dipendente-anno) dans « dipendente » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/vat-number-costs-set-aside/ : liste courte réglée d'avance (outil-costi-anno) dans « costi » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/which-vat-number/ : liste courte réglée d'avance (outil-partitaIva-att) dans « partitaIva » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 48 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 52 pages, 52 avec hreflang, 0 à corriger
+. : 26 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (69 pages, Clarity sur 0, GA4 sur 0, langues en, it)
+check-droits : 67 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : verduurzaamkosten.nl (build local) (56 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 329 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/48 page(s) où le terme-clé du titre manque {}

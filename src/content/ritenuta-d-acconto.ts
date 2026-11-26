@@ -8,8 +8,8 @@ const ej = (H: Helpers) => {
   const f = H.M.fattura({ ...base, sostituto: true, forfettario: false });
   const priv = H.M.fattura({ ...base, sostituto: false, forfettario: false });
   const forf = H.M.fattura({ ...base, sostituto: true, forfettario: true });
-  const pag = H.M.isoDe(2026, ex.mese, ex.dataOperazione);
-  const vers = H.M.proroga(H.M.isoDe(2026, ex.mese + 1, v.termini.versamentoGiorno));
+  const pag = H.M.isoDe(2026, ex.meseOperazione, ex.dataOperazione);
+  const vers = H.M.proroga(H.M.isoDe(2026, ex.meseOperazione + 1, v.termini.versamentoGiorno));
   const primoScaglione = (v.irpef.scaglioni[0][1] as number);
   return { v, ex, f, priv, forf, pag, vers, primoScaglione };
 };

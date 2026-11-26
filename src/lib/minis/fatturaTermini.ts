@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Esempio: lavoro consegnato il ${data(isoDa(v), l)}`, `Example: work delivered on ${data(isoDa(v), l)}`),
   inputs: [
     giornoFeld(l, EX.dataOperazione, T(l, 'Giorno dell’operazione (consegna o pagamento del servizio)', 'Day of the transaction (delivery or payment for the service)')),
-    meseFeld(l, EX.mese),
+    meseFeld(l, EX.meseOperazione),
     { id: 'tipo', label: T(l, 'Che fattura è?', 'What kind of invoice?'), def: 1, options: [{ value: '1', label: T(l, 'Immediata', 'Immediate') }, { value: '2', label: T(l, 'Servizio a cliente UE', 'Service to an EU business') }] },
     annoFeld(l),
   ],
