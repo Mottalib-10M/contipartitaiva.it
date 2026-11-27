@@ -206,3 +206,32 @@ check-layout 52 pages × 4 largeurs : 0 ; url-propre 0 ; premier-écran 0 sur 48
 1. Accueil : dire « combien et quand », et donner une entrée « Quanto mettere da parte ogni mese ».
 2. Accueil : « Prossima grande scadenza » affiche la première échéance de l'année, même passée (16 mars 2026 vu le 26 novembre).
 3. Résultats incomplets à l'endroit où on lit : IVA et ritenuta absentes de « Costi » ; bollo listé mais non déduit et alerte des 5.000 € sans suite sur « Prestazione occasionale » ; alerte « 12 mesi di pensione » montrée à un pensionné sur « Gestione separata ».
+
+
+---
+
+# Portage du correctif D (2026-11-27) et tour 02
+
+Brief : `reports/trame-2026-11-27/BRIEF-PORTAGE-D.md`. Fichiers de travail : `reports/portage-D/` (bases de fusion, scripts d'édition des specs, journaux).
+
+## Fusion (commit 2dcaddd)
+- Égaux à la base, remplacés par la trame : mini-etat, mini-types, MiniSimAutonome, trame-2026-11-25.test, et 10 scripts (check-url-propre, contraste, saisie, layout, sources, simulateurs, regles, typo-nbsp, gen-legal-pages, check-motcle). Nouveaux : Exemple.astro, trame-2026-11-27.test, onglet-neuf, check-charte, check-reste-autre-site ; `check:statique` les appelle (+ relever-statique).
+- `git merge-file` avec conflits résolus à la main : libelles-trame (ligne `it` de la trame repassée au « tu »), format (trame), NumberField (trame + prop `placeholder` du site), mini-specs (cache `DEJA` sur `MINIS` et langue it/en), MiniSim (trame + prop `cta` du site, gris `navy-700` du site). kit.tsx sans conflit.
+- check-motcle porté : 23 chapeaux « Terme : … » réécrits en phrase ; le H2 « Ritenuta d'acconto: la fattura di Luca » reste un H2.
+
+## Specs (24)
+- `ensuite` sur chaque spec (ou `out.ensuite` par réponse : reverse, iscrizione, ricevuta), textes repris de faits déjà relus sur le site (dates, codes F24, AA9/12, SdI 12 jours, Comunicazione unica, F24 web) ; liens internes par `pagina()` (_kit).
+- `reponse` sur les 7 outils à verdict (dipendente, f24online, f24sempl, iscrizione, partitaIva, reverse, ricevuta), le seuil ou la règle en ligne secondaire.
+- `decisif` : dipendente.pubblico, costi.altra, occasionale.altra, split.forf. `dateExemple` (aujourd'hui) : apertura, chiusura, fatturaTermini, differita (jour, mois, année).
+- Exemples de Luca : les sections du corps dont le H2 nomme Luca ou « Esempio » sont rendues dans `<Exemple>` (src/lib/sezioni-esempio.ts, testé), accueil compris.
+
+## Reproches du tour 01 traités
+- Accueil : titre et H1 « quanto mettere da parte e quando pagare », 1er lien « Quanto mettere da parte ogni mese », étape suivante de l'outil vers cette page ; la page Costi s'appelle « Quanto mettere da parte » au menu, rangée en tête d'une rubrique « Tasse » (ex-« Pagamenti »).
+- « Prossima grande scadenza » : première date à venir depuis aujourd'hui (heure de Rome, calcul côté client seulement, le résultat est vide tant que le régime n'est pas choisi), sinon l'année suivante.
+- Costi : lignes visibles « IVA che incassi dai clienti : non compresa » et « Ritenute già trattenute : non sottratte, le scali in dichiarazione » ; « Parte del reddito (compensi meno spese) » ; note sans « cifra prudente ».
+- Occasionale : bollo sorti des retenues. **Pas déduit d'office du net** : la page (DPR 642/72, relu le 26/11) dit qu'il est « di solito addebitato al committente » et que les deux en répondent ; la ligne dit donc « di solito la paga il committente — se la paghi tu, ti restano X ». Détail « a carico di chi riceve » (ambigu) aligné sur la page. Alerte « Con questa ricevuta superi 5.000 € », lien vers l'iscrizione, note « la ritenuta è un anticipo… », « (un terzo) ».
+- Gestione separata : l'alerte « non vale 12 mesi di pensione » n'est plus montrée quand « Sì » (pensionné). La circulaire INPS 8/2026 n'a pas pu être relue (page de la circulaire sans texte, PDF sans lien lisible) : aucune phrase nouvelle, seule l'alerte est tue ; la ligne « Mesi accreditati » reste, à relire sur la circulaire.
+- Ritenuta : la note dit pourquoi le virement dépasse le compenso.
+
+## Contrôles
+build, tsc, vitest (191), `check:statique` : 0 (motcle 0/48, charte 0, reste-autre-site 0).

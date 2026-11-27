@@ -31,19 +31,19 @@ bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
 
 ### 1. Cœur de cible, 45 ans : Giulia
 Consulente di marketing a Bologna, partita IVA aperta da un anno, regime ordinario, Gestione separata, nessuna conoscenza fiscale. Sua domanda : « quanto devo mettere da parte ogni mese ? »
-- Accueil `/it/` : clic sur « Ordinario ». Attendu : « Prossima grande scadenza » avec le saldo IVA, puis les dates de l'année.
+- Accueil `/it/` : clic sur « Ordinario ». Attendu (le 27/11/2026) : « Prossima grande scadenza: 2° acconto » **30 novembre 2026** (calculée depuis aujourd'hui), les dates de l'année, l'étape suivante « Quanto mettere da parte ogni mese → ».
 - Page `/it/costi-partita-iva/`, téléphone neuf : compensi **54 000**, spese **9 000**.
-- Attendu à l'écran : « Da mettere da parte ogni mese » **1659,18 €** ; contributi INPS 11.731,50 € ; IRPEF lorda 8178,61 € ; totale dell'anno 19.910,11 € ; parte del reddito 44,2%.
+- Attendu à l'écran : « Da mettere da parte ogni mese » **1659,18 €** ; contributi INPS 11.731,50 € ; IRPEF lorda 8178,61 € ; totale dell'anno 19.910,11 € ; parte del reddito (compensi meno spese) 44,2% ; lignes « IVA che incassi » et « Ritenute già trattenute » ; étape suivante vers les acconti ; l'exemple « Il conto di Luca » replié.
 
 ### 2. Pressé, 24 ans : Matteo
 Grafico a Milano, senza partita IVA, lavori occasionali. Sua domanda : « quanto mi resta di questa ricevuta ? »
 - Page `/it/prestazione-occasionale/`, téléphone neuf : compenso **800**, già incassati quest'anno **4 600** (committente impresa : laissé sur « Sì »).
-- Attendu : « Ti resta in tasca » **595,04 €** ; ritenuta 160 € ; contributi INPS a suo carico 44,96 € ; marca da bollo 2 € ; alerte « Hai superato 5000 € : serve l'iscrizione alla Gestione separata ». Dans « Dettagli » : parte oltre 5000 € = 400 €, committente 89,92 €.
+- Attendu : « Ti resta in tasca » **595,04 €** ; ritenuta 160 € ; contributi INPS a suo carico 44,96 € ; ligne « Marca da bollo da 2 €: di solito la paga il committente — se la paghi tu, ti restano 593,04 € » ; alerte « Con questa ricevuta superi 5.000 € nell'anno » ; lien « Devo iscrivermi alla Gestione separata? → ». Dans « Dettagli » : parte oltre 5000 € = 400 €, committente 89,92 €.
 
 ### 3. Senior méfiant, 61 ans : Franco
 Ex impiegato, già pensionato, fa consulenze con partita IVA (Gestione separata), legge l'italiano lentamente, diffida dei siti che chiedono l'e-mail. Sua domanda : « quanto pago all'INPS se sono già in pensione ? »
 - Page `/it/gestione-separata-inps/`, téléphone neuf : reddito **14 000**, « Hai già una pensione o un'altra cassa obbligatoria ? » = **Sì**.
-- Attendu : « Contributi INPS dovuti per il 2026 » **3360 €** ; aliquota 24% ; mesi accreditati 8 / 12 ; alerte « Sotto 18.808 € di reddito l'anno non vale 12 mesi di pensione ».
+- Attendu : « Contributi INPS dovuti per il 2026 » **3360 €** ; aliquota 24% ; mesi accreditati 8 / 12 ; plus d'alerte « 12 mesi di pensione » pour un pensionné (Sì) ; étape suivante « Versa i contributi con l'F24 ».
 - À dire dans sa consigne : le site ne demande ni e-mail ni inscription ; l'éditeur est nommé sous l'outil (« Sito pubblicato da Radif Partners, indipendente »).
 
 ## À dire aux testeurs
