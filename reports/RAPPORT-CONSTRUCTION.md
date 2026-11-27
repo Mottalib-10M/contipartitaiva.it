@@ -235,3 +235,22 @@ Brief : `reports/trame-2026-11-27/BRIEF-PORTAGE-D.md`. Fichiers de travail : `re
 
 ## Contrôles
 build, tsc, vitest (191), `check:statique` : 0 (motcle 0/48, charte 0, reste-autre-site 0).
+
+## Navigateur (passage unique sous le verrou, sortie 0)
+check:navigateur 0 défaut (layout, url-propre, premier-écran 0/48, nombres, contraste 0/52, saisie 0/20) ; 105 captures, 0 erreur JS. Vu à l'écran : accueil après « Ordinario » → « Prossima grande scadenza: 2° acconto 30 novembre 2026 » ; Costi 54 000 / 9 000 → 1.659,18 €, lignes IVA et ritenute, champ pension sorti du repli (`decisif`) ; occasionale 800 / 4 600 → 595,04 €, alerte « Con questa ricevuta superi 5.000 € », ligne bollo « se la paghi tu, ti restano 593,04 € » ; GS 14 000 + Sì → 3.360 €, 24 %, sans alerte « 12 mesi », « Passo successivo » encadré. Défaut vu, non corrigé : rappel du haut « Prossima grande scadenza: 2° acconto: 30 novembre » (double deux-points).
+
+## Tour 02 (`reports/test-naif-2026-11-27-tour02`) : VALIDÉ
+| Testeur | Clarté | Facilité | Utilité |
+|---|---|---|---|
+| Giulia, 45 ans | 7 | 7 | 7 |
+| Matteo, 24 ans | 7 | 7 | 8 |
+| Franco, 61 ans | 7 | 7 | 8 |
+| Moyenne | 7,0 (6,7) | 7,0 (7,0) | 7,7 (7,7) |
+
+`check-test-naif.py` : 0 défaut. 18 lignes dans `synthese.md`, aucune correction après le tour (consigne).
+
+## Défauts de factory notés
+- `Exemple.astro` ne couvre que les textes que la page enveloppe : le bloc citable (Clamp) sous l'outil garde l'exemple chiffré et n'est pas replié (testeur 1).
+- Boutons Oui/Non non enfoncés avec une valeur d'exemple : le résultat suppose « Sì » sans que rien ne soit coché (testeurs 1, 2).
+- `head[0]` d'un résultat qui finit par un libellé « X: Y » donne « X: Y: date » dans la ligne de rappel (MiniSim, `libelleDp`).
+- `check-motcle.py` porté : 23 chapeaux à réécrire sur ce site (attendu, ETAT-D2).

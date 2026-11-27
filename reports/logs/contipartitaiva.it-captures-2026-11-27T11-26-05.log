@@ -1,0 +1,5 @@
+captures : /it/ → /it/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-it-costi-partita-iva-replis, 04-it-prestazione-occasionale-replis, 05-it-gestione-separata-inps-replis, 06-it-ritenuta-d-acconto-replis, 07-it-tasse-partita-iva-replis, 08-it-1-replis, 09-it-costi-partita-iva-54000-9000-replis, 10-it-prestazione-occasionale-800-4600-replis, 11-it-gestione-separata-inps-14000-1-replis
+découpe : 105 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 24 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/contipartitaiva.it/reports/test-naif-2026-11-27-tour02/captures · it-IT Europe/Rome · erreurs JS : 0
