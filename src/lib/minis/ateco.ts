@@ -1,10 +1,11 @@
 import { gruppoAteco, sezioneAteco } from '../engine';
-import { T, pct, type L } from './_kit';
+import { T, pct, type L, pagina } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Codice ATECO : section et groupe de l'annexe D. Saisie numérique « 62.01 ». */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Leggi il tuo codice ATECO', 'Read your ATECO code'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Indica questo codice nel modello AA9/12 quando apri la partita IVA; nel forfettario il reddito è la parte dei ricavi data dal coefficiente.', 'Enter this code on form AA9/12 when you open your VAT number; under the flat-rate scheme, income is the share of revenue given by the coefficient.'), lien: [T(l, 'Entro quando aprire la partita IVA →', 'Deadline to open your VAT number →'), pagina(l, 'aprire-partita-iva', 'open-vat-number')] },
   exemple: (v) => T(l, `Esempio: codice ${v.codice.toFixed(2)} (produzione di software)`, `Example: code ${v.codice.toFixed(2)} (software development)`),
   inputs: [{ id: 'codice', label: T(l, 'Le prime quattro cifre del codice (es. 62.01)', 'First four digits of the code (e.g. 62.01)'), def: 62.01, decimals: 2, max: 99.99 }],
   run: (v) => {

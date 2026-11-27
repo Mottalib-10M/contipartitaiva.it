@@ -12,8 +12,14 @@ export const MINIS: Record<string, Factory> = Object.fromEntries(
 );
 /** Sujets décrits (tests/trame-2026-11-26c.test.ts : chaque spec part de params.exemple). */
 export const KINDS = () => Object.keys(MINIS);
+
+/** Une spec par sujet et langue, toujours le même objet (2026-11-27, défauts 34, 37 : un objet neuf à chaque rendu
+ *  relançait l'effet de useMiniEtat). MiniSim la mémoïse aussi : un site qui garde son ancien getSpec reste couvert. */
+const DEJA = new Map<string, MiniSpec>();
 export function getSpec(kind: string, lang: string): MiniSpec {
   const f = MINIS[kind];
-  if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
-  return f(lang === 'en' ? 'en' : 'it');
+  if (!f) throw new Error(`mini-specs : aucun mini-simulateur « ${kind} » — à décrire dans src/lib/mini-specs.ts`);
+  const k = `${kind}|${lang}`;
+  if (!DEJA.has(k)) DEJA.set(k, f(lang === 'en' ? 'en' : 'it'));
+  return DEJA.get(k)!;
 }

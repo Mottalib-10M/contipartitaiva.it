@@ -20,3 +20,5 @@ export const meseOpzioni = (l: L) => MESI[l].map((m, i) => ({ value: String(i + 
 export const giornoFeld = (l: L, def: number, label?: string): MiniInput => ({ id: 'giorno', label: label ?? T(l, 'Giorno', 'Day'), def, max: 31 });
 export const meseFeld = (l: L, def: number, label?: string): MiniInput => ({ id: 'mese', label: label ?? T(l, 'Mese', 'Month'), def, options: meseOpzioni(l) });
 export const isoDa = (v: Record<string, number>) => isoDe(annoDe(v), Math.round(v.mese || 1), Math.round(v.giorno || 1));
+/** Chemin d'une page du site dans la langue (lien de l'« étape suivante », sans importer le routeur côté client). */
+export const pagina = (l: L, it: string, en: string) => `/${l}/${l === 'en' ? en : it}/`;

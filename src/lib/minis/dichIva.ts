@@ -1,10 +1,11 @@
 import { calendarioIva, piano, annoDi, J } from '../engine';
-import { T, eur, pct, data, type L } from './_kit';
+import { T, eur, pct, data, type L, pagina } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Dichiarazione IVA : date e rate del saldo. */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Date e rate del saldo IVA annuale', 'Annual VAT return dates and balance instalments'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Versa la prima rata con l’F24 (codice 6099, anno della dichiarazione) entro questa data e invia la dichiarazione IVA entro l’ultimo giorno indicato.', 'Pay the first instalment by F24 (code 6099, with the VAT year) by this date and file the VAT return by the last day shown.'), lien: [T(l, 'Cosa scrivere nell’F24 →', 'What to write on the F24 →'), pagina(l, 'modello-f24', 'f24-payment-form')] },
   exemple: (v) => T(l, `Esempio: saldo IVA ${v.anno} di ${eur(v.saldo, l)}`, `Example: ${v.anno} VAT balance of ${eur(v.saldo, l)}`),
   inputs: [
     { id: 'saldo', label: T(l, 'Saldo IVA a debito dell’anno', 'VAT balance due for the year'), def: 1200, unit: '€', max: 100000000 },

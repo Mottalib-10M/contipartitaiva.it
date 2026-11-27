@@ -5,8 +5,9 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Entro quando chiudere la partita IVA', 'Deadline to close your VAT number'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Invia il modello AA9/12 di cessazione all’Agenzia delle Entrate entro questa data, poi le ultime dichiarazioni alle date indicate.', 'File the AA9/12 closure form with the Revenue Agency by this date, then the final returns on the dates shown.') },
   exemple: (v) => T(l, `Esempio: ultimo giorno di attività il ${data(isoDa(v), l)}`, `Example: last day of business on ${data(isoDa(v), l)}`),
-  inputs: [giornoFeld(l, 31, T(l, 'Giorno di cessazione', 'Day you stop')), meseFeld(l, EX.meseChiusura), annoFeld(l)],
+  inputs: [{ ...giornoFeld(l, 31, T(l, 'Giorno di cessazione', 'Day you stop')), dateExemple: { joursAvant: 0, partie: 'j' } }, { ...meseFeld(l, EX.meseChiusura), dateExemple: { joursAvant: 0, partie: 'm' } }, { ...annoFeld(l), dateExemple: { joursAvant: 0, partie: 'a' } }],
   run: (v) => {
     const a = annoDe(v), fine = isoDa(v);
     const iva = calendarioIva(a), red = calendarioRedditi(annoDi(a + 1));

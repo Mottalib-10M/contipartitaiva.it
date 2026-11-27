@@ -5,12 +5,13 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Entro quando inviare la fattura elettronica', 'When the e-invoice must be sent'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Invia la fattura al Sistema di Interscambio (SdI) entro questa data, con la data dell’operazione indicata.', 'Send the invoice through the exchange system (SdI) by this date, dated with the transaction date shown.') },
   exemple: (v) => T(l, `Esempio: lavoro consegnato il ${data(isoDa(v), l)}`, `Example: work delivered on ${data(isoDa(v), l)}`),
   inputs: [
-    giornoFeld(l, EX.dataOperazione, T(l, 'Giorno dell’operazione (consegna o pagamento del servizio)', 'Day of the transaction (delivery or payment for the service)')),
-    meseFeld(l, EX.meseOperazione),
+    { ...giornoFeld(l, EX.dataOperazione, T(l, 'Giorno dell’operazione (consegna o pagamento del servizio)', 'Day of the transaction (delivery or payment for the service)')), dateExemple: { joursAvant: 0, partie: 'j' } },
+    { ...meseFeld(l, EX.meseOperazione), dateExemple: { joursAvant: 0, partie: 'm' } },
     { id: 'tipo', label: T(l, 'Che fattura è?', 'What kind of invoice?'), def: 1, options: [{ value: '1', label: T(l, 'Immediata', 'Immediate') }, { value: '2', label: T(l, 'Servizio a cliente UE', 'Service to an EU business') }] },
-    annoFeld(l),
+    { ...annoFeld(l), dateExemple: { joursAvant: 0, partie: 'a' } },
   ],
   run: (v) => {
     const op = isoDa(v);

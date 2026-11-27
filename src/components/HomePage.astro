@@ -6,6 +6,8 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import Exemple from './Exemple.astro';
+import { sezioni } from '../lib/sezioni-esempio';
 import { HOME } from '../content/accueil';
 import { route, type Locale } from '../i18n/routes';
 import { navCategories } from '../i18n/nav';
@@ -31,7 +33,7 @@ const cats = navCategories(lang);
   <header class="mb-4">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
-    <p class="mt-2 text-sm text-white/90" data-chrome>{it ? 'Un caso preciso?' : 'A specific case?'} {[['gestione-separata-inps', it ? 'Contributi INPS' : 'INPS contributions'], ['ritenuta-d-acconto', it ? 'Netto di una fattura' : 'Net of an invoice'], ['tasse-partita-iva', it ? 'Acconti di giugno e novembre' : 'June and November instalments'], ['prestazione-occasionale', it ? 'Lavoro occasionale' : 'Occasional work']].map(([id, t], i) => <>{i ? ' · ' : ''}<a href={route(id as any, lang)} class="font-semibold text-white underline">{t}</a></>)}</p>
+    <p class="mt-2 text-sm text-white/90" data-chrome>{it ? 'Un caso preciso?' : 'A specific case?'} {[['costi-partita-iva', it ? 'Quanto mettere da parte ogni mese' : 'How much to set aside each month'], ['gestione-separata-inps', it ? 'Contributi INPS' : 'INPS contributions'], ['ritenuta-d-acconto', it ? 'Netto di una fattura' : 'Net of an invoice'], ['tasse-partita-iva', it ? 'Acconti di giugno e novembre' : 'June and November instalments'], ['prestazione-occasionale', it ? 'Lavoro occasionale' : 'Occasional work']].map(([id, t], i) => <>{i ? ' · ' : ''}<a href={route(id as any, lang)} class="font-semibold text-white underline">{t}</a></>)}</p>
   </header>
   <div id="calcolatore" data-outil class="scroll-mt-24"><MiniSim client:load kind="adempimenti" lang={lang} idPrefix="home" /></div>
   </div>
@@ -45,5 +47,5 @@ const cats = navCategories(lang);
       </div>
     ))}
   </section>
-  <Fragment slot="fond"><Fragment set:html={body} /></Fragment>
+  <Fragment slot="fond">{sezioni(body).map((z) => z.titre ? <Exemple lang={lang} titre={z.titre} kind="adempimenti"><Fragment set:html={z.html} /></Exemple> : <Fragment set:html={z.html} />)}</Fragment>
 </PageLayout>

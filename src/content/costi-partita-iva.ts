@@ -13,7 +13,7 @@ const ej = (H: Helpers) => {
 
 export default defineGuide({
   id: 'costi-partita-iva',
-  group: 'inps',
+  group: 'pagamenti',
   order: 4,
   mini: 'costi',
   tool: 'mini',
@@ -21,7 +21,7 @@ export default defineGuide({
   sources: ['circInps8', 'tuRedditi', 'tuVersamenti', 'l190'],
   it: {
     slug: 'costi-partita-iva',
-    nav: 'Costi della partita IVA',
+    nav: 'Quanto mettere da parte',
     card: 'Quanto mettere da parte ogni mese per INPS e IRPEF in regime ordinario.',
     title: 'Costi partita IVA 2026: quanto accantonare ogni mese',
     description: 'Costi della partita IVA 2026 in regime ordinario: calcola quanto mettere da parte ogni mese per contributi della Gestione separata e IRPEF, da incassi e spese.',
@@ -71,12 +71,12 @@ ${H.table(['Voce', 'Importo'], [
   },
   en: {
     slug: 'vat-number-costs-set-aside',
-    nav: 'VAT number costs',
+    nav: 'How much to set aside',
     card: 'How much to set aside each month for INPS and IRPEF under the ordinary regime.',
     title: 'Partita IVA costs 2026: what to set aside each month',
     description: 'Partita IVA costs 2026 under the ordinary regime: work out how much to set aside each month for separate scheme contributions and IRPEF, from fees and expenses.',
     h1: 'VAT number costs: how much to put aside (partita IVA costs)',
-    intro: 'Partita IVA costs: the bank balance of someone with an Italian VAT number is misleading, because part of what comes in already belongs to INPS and the tax office. Enter your fees and expenses for the year: the calculator estimates contributions and income tax under the ordinary regime and tells you how much to set aside each month.',
+    intro: 'Partita IVA costs are easy to underestimate: the bank balance of someone with an Italian VAT number is misleading, because part of what comes in already belongs to INPS and the tax office. Enter your fees and expenses for the year: the calculator estimates contributions and income tax under the ordinary regime and tells you how much to set aside each month.',
     resume: (H) => {
       const { v, ex, a } = ej(H);
       return `<p>Under the ordinary regime, for a freelancer with no professional fund, the two main costs of a VAT number (partita IVA) are INPS separate scheme contributions and IRPEF income tax. You start from income: fees received minus business expenses. INPS takes ${H.pct(v.gs.aliquotaSenzaCassa, 2)} of income; contributions are deductible, so IRPEF is worked out on what is left, in bands of ${H.pct(v.irpef.scaglioni[0][1] as number, 0)}, ${H.pct(v.irpef.scaglioni[1][1] as number, 0)} and ${H.pct(v.irpef.scaglioni[2][1] as number, 0)}. With ${H.eur(ex.ricavi)} received and ${H.eur(ex.spese)} of expenses, Luca’s case, income is ${H.eur(a.reddito)}: contributions ${H.eur(a.gs.contributi, 2)}, gross IRPEF ${H.eur(a.irpef.imposta, 2)}, ${H.eur(a.totale, 2)} in all. That is ${H.eur(a.mensile, 2)} to put aside each month, ${H.pct(a.quota, 1)} of income. The figure is prudent: it leaves out tax credits, which lower it, and regional and municipal surcharges, which raise it. VAT collected from clients is separate: it is not a cost, but it must be kept aside until you pay it over.</p>`;

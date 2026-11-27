@@ -25,7 +25,7 @@ export default defineGuide({
     title: 'Modello Redditi PF 2026: scadenze, versamenti e rate',
     description: 'Modello Redditi PF 2026 con partita IVA: data di invio, saldo e primo acconto a giugno o luglio con maggiorazione, secondo acconto e rate mensili con interessi.',
     h1: 'Modello Redditi PF: le date del 2026 e del 2027',
-    intro: 'Modello Redditi PF: inserisci quanto devi versare a giugno e in quante rate e il calcolatore ti dà le date della dichiarazione, dei versamenti e dell’ultima rata.',
+    intro: 'Con il modello Redditi PF dichiari e paghi le tasse dell’anno: inserisci quanto devi versare a giugno e in quante rate e il calcolatore ti dà le date della dichiarazione, dei versamenti e dell’ultima rata.',
     resume: (H) => {
       const { c, a } = d(H);
       return `<p>Il modello Redditi PF è la dichiarazione dei redditi delle persone fisiche con partita IVA, in ordinario come in forfettario: il modello 730 non è ammesso per il reddito di lavoro autonomo o d’impresa. Nel 2026 si dichiarano i redditi del 2025. Il saldo delle imposte e dei contributi e il primo acconto si versano entro il ${H.date(c.saldo)}, oppure entro il ${H.date(c.saldoMaggiorato)} con la maggiorazione dello ${H.pct(a.maggiorazioneDifferimento, 2)}. La dichiarazione si invia online entro il ${H.date(c.invio)}, da soli con le credenziali dell’Agenzia o tramite un intermediario. Il secondo acconto si paga entro il ${H.date(c.secondoAcconto)}. Saldo e primo acconto possono essere divisi in rate mensili di pari importo, con interessi dalla seconda rata e l’ultima entro dicembre. Tutte le date che cadono di sabato, domenica o in un giorno festivo slittano al primo giorno lavorativo: il calcolatore le mostra già spostate.</p>`;
@@ -66,7 +66,7 @@ ${H.table(['Cosa', '2026 (redditi 2025)', '2027 (redditi 2026)'], [
     title: 'Modello Redditi PF 2026: deadlines, payments, instalments',
     description: 'Redditi PF return 2026 for VAT-number holders in Italy: filing date, balance and first instalment in June or July, second instalment and monthly payment plans.',
     h1: 'Redditi PF return: the 2026 and 2027 dates',
-    intro: 'Modello Redditi PF: enter what you owe in June and how many instalments you want and the calculator gives the filing date, the payment dates and the last instalment.',
+    intro: 'The modello Redditi PF is how you file and pay your income tax: enter what you owe in June and how many instalments you want and the calculator gives the filing date, the payment dates and the last instalment.',
     resume: (H) => {
       const { c, a } = d(H);
       return `<p>The Redditi PF form is the Italian income tax return for individuals with a VAT number, under the ordinary or the flat-rate regime: the simpler 730 form cannot be used for self-employed or business income. In 2026 you declare 2025 income. The balance of taxes and contributions and the first instalment are paid by ${H.date(c.saldo)}, or by ${H.date(c.saldoMaggiorato)} with a ${H.pct(a.maggiorazioneDifferimento, 2)} surcharge. The return is filed online by ${H.date(c.invio)}, yourself with Agency credentials or through an intermediary. The second instalment is due by ${H.date(c.secondoAcconto)}. The balance and first instalment can be split into equal monthly payments, with interest from the second one and the last by December. Any date that falls on a Saturday, Sunday or public holiday moves to the next working day: the calculator shows dates already moved.</p>`;

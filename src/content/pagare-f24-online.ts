@@ -18,7 +18,7 @@ export default defineGuide({
     title: 'Pagare F24 online 2026: canali ammessi con la partita IVA',
     description: 'Pagare l’F24 online nel 2026 con partita IVA: quando basta l’home banking, quando servono F24 web o un intermediario per compensare, e il tetto dei crediti.',
     h1: 'Pagare l’F24 online: quale canale puoi usare',
-    intro: 'Pagare F24 online: indica se hai la partita IVA e se usi un credito in compensazione e il calcolatore ti dice con quale canale devi pagare.',
+    intro: 'Pagare F24 online non è sempre una scelta libera: indica se hai la partita IVA e se usi un credito in compensazione e il calcolatore ti dice con quale canale devi pagare.',
     resume: (H) => {
       const { v } = d(H);
       return `<p>Chi ha la partita IVA deve pagare tutti i suoi F24 per via telematica: allo sportello di banca o posta, con il modulo di carta, non può. Il canale più semplice è l’home banking della propria banca, che accetta l’F24 ordinario e quello semplificato. Le regole cambiano quando nel modulo usi un credito in compensazione, per esempio un credito IVA o IRPEF dell’anno precedente: dal 1° luglio 2024 un F24 con compensazioni si può presentare solo con i servizi dell’Agenzia delle Entrate, cioè F24 web o F24 online nell’area riservata, oppure tramite un intermediario abilitato come il commercialista. Questo vale anche quando la compensazione porta il saldo dell’F24 a zero. Le compensazioni hanno inoltre un tetto annuo di ${H.eur(v.compensazione.limiteAnnuo)}. Chi non ha la partita IVA può ancora pagare allo sportello, se non compensa nulla.</p>`;
@@ -58,7 +58,7 @@ ${H.table(['Canale', 'Senza compensazioni', 'Con compensazioni'], [
     title: 'Pagare F24 online 2026: allowed channels with a VAT number',
     description: 'Paying the Italian F24 online in 2026 with a VAT number: when online banking will do, when offsets need F24 web or an intermediary, and the yearly credit cap.',
     h1: 'Paying the F24 online: which channel you can use',
-    intro: 'Pagare F24 online: say whether you have a VAT number and whether you are offsetting a credit and the calculator tells you which channel you must use.',
+    intro: 'Pagare F24 online (paying the F24 online) is not always optional: say whether you have a VAT number and whether you are offsetting a credit and the calculator tells you which channel you must use.',
     resume: (H) => {
       const { v } = d(H);
       return `<p>Anyone with an Italian VAT number must pay every F24 online: paying on paper at a bank or post office counter is not allowed. The simplest channel is your bank’s online banking, which accepts the ordinary and the simplified F24. The rules change when you offset a credit on the form, for instance a VAT or income tax credit from last year: since 1 July 2024 an F24 with offsets can only be submitted through the Revenue Agency’s services, meaning F24 web or F24 online in your reserved area, or through an authorised intermediary such as your accountant (commercialista). This also applies when the offset brings the F24 total to zero. Offsets are also capped at ${H.eur(v.compensazione.limiteAnnuo)} a year. People without a VAT number can still pay at the counter if they offset nothing.</p>`;

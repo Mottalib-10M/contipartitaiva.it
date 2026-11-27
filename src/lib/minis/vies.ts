@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Quando rischi di uscire dal VIES', 'When you may be removed from VIES'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Per non essere escluso, fai un’operazione con un’impresa UE e presenta l’elenco Intrastat prima di quel trimestre.', 'To avoid removal, make a transaction with an EU business and file the Intrastat list before that quarter.') },
   exemple: (v) => T(l, `Esempio: ultimo elenco Intrastat nel ${v.trimestre}° trimestre ${v.anno}`, `Example: last Intrastat list in Q${v.trimestre} ${v.anno}`),
   inputs: [
     { id: 'trimestre', label: T(l, 'Trimestre dell’ultimo elenco Intrastat presentato', 'Quarter of the last Intrastat list filed'), def: 1, options: [1, 2, 3, 4].map((t) => ({ value: String(t), label: T(l, `${t}° trimestre`, `Q${t}`) })) },

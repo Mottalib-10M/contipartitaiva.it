@@ -22,11 +22,11 @@ export const HOME: { it: PageText; en: PageText; sources: SourceKey[] } = {
   it: {
     slug: '',
     nav: 'Home',
-    card: 'Gli adempimenti della partita IVA e le date dell’anno.',
-    title: 'Partita IVA 2026: adempimenti, scadenze e calcoli utili',
+    card: 'Quanto mettere da parte, gli adempimenti della partita IVA e le date dell’anno.',
+    title: 'Partita IVA 2026: quanto accantonare, scadenze e calcoli',
     description: 'Partita IVA 2026: scadenze di tasse, INPS e IVA in base al tuo regime, contributi della Gestione separata, ritenuta, bollo, F24 e acconti, con fonti ufficiali.',
-    h1: 'Partita IVA: i tuoi adempimenti e le date del 2026',
-    intro: 'Partita IVA: scegli il regime e vedi subito cosa devi pagare e inviare nell’anno, con le date già spostate quando cadono di sabato, domenica o in un giorno festivo.',
+    h1: 'Partita IVA: quanto mettere da parte e quando pagare nel 2026',
+    intro: 'Con la partita IVA ogni anno hai tasse, INPS e IVA da pagare: scegli il regime e vedi subito cosa devi pagare e inviare nell’anno, con le date già spostate quando cadono di sabato, domenica o in un giorno festivo. Quanto mettere da parte ogni mese lo calcoli dal primo link qui sotto.',
     resume: (H) => {
       const { v, red, iva } = d(H);
       return `<p>Chi ha la partita IVA in Italia ha poche grandi scadenze fisse. In regime ordinario si parte dal saldo IVA dell’anno prima, il ${H.date(iva.saldo)}, e dalla dichiarazione IVA entro il ${H.date(iva.invioEntro)}. Il ${H.date(red.saldo)} si versano con l’F24 il saldo e il primo acconto di IRPEF e contributi INPS; il ${H.date(red.invio)} si invia la dichiarazione dei redditi; il ${H.date(red.secondoAcconto)} si paga il secondo acconto. Durante l’anno, chi è in ordinario liquida l’IVA ogni mese o ogni tre mesi, e il cliente impresa trattiene il ${H.pct(v.ritenuta.autonomo, 0)} di ritenuta su ogni fattura. In regime forfettario non c’è IVA né ritenuta, ma c’è il bollo di ${H.eur(v.bollo.importo)} sulle fatture oltre ${H.eur(v.bollo.soglia, 2)}, da versare a scadenze trimestrali. La fattura è elettronica per tutti, tramite il Sistema di Interscambio, e va emessa entro ${v.termini.fattura} giorni dall’operazione. Lo strumento qui sopra mette in fila queste date per il tuo caso.</p>`;
@@ -91,10 +91,10 @@ ${H.table(['Scadenza 2026', 'Cosa si fa', 'Chi'], [
     slug: '',
     nav: 'Home',
     card: 'Your Italian VAT number obligations and dates for the year.',
-    title: 'Partita IVA 2026: obligations, deadlines and calculators',
+    title: 'Partita IVA 2026: what to set aside, deadlines, calculators',
     description: 'Partita IVA 2026: income tax, INPS and VAT deadlines for your regime, separate scheme contributions, withholding, stamp duty, F24 and instalments, all sourced.',
-    h1: 'Italian VAT number: your obligations and 2026 dates (partita IVA)',
-    intro: 'Partita IVA: pick your regime and see straight away what you must pay and file during the year, with dates already moved when they fall on a weekend or public holiday.',
+    h1: 'Italian VAT number: how much to set aside and when to pay in 2026 (partita IVA)',
+    intro: 'A partita IVA brings taxes, INPS and VAT to pay every year: pick your regime and see straight away what you must pay and file during the year, with dates already moved when they fall on a weekend or public holiday. How much to set aside each month: open the first link below.',
     resume: (H) => {
       const { v, red, iva } = d(H);
       return `<p>Anyone with a partita IVA, the Italian VAT number for the self-employed, has a handful of big fixed deadlines. Under the ordinary regime the year starts with last year’s VAT balance on ${H.date(iva.saldo)} and the annual VAT return by ${H.date(iva.invioEntro)}. On ${H.date(red.saldo)} you pay by F24 the balance and first instalment of income tax and INPS contributions; on ${H.date(red.invio)} you file the income tax return; on ${H.date(red.secondoAcconto)} you pay the second instalment. During the year, ordinary-regime workers settle VAT monthly or quarterly, and business clients withhold ${H.pct(v.ritenuta.autonomo, 0)} from every invoice. Under the flat-rate scheme (forfettario) there is no VAT and no withholding, but invoices above ${H.eur(v.bollo.soglia, 2)} carry a ${H.eur(v.bollo.importo)} stamp duty paid quarterly. Everyone issues electronic invoices through the Exchange System, within ${v.termini.fattura} days of the transaction. The tool above lines these dates up for your case.</p>`;

@@ -1,10 +1,11 @@
 import { calendarioRedditi, piano } from '../engine';
-import { T, eur, pct, data, type L } from './_kit';
+import { T, eur, pct, data, type L, pagina } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Modello Redditi PF : calendrier et rates du solde. */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Le date del tuo modello Redditi', 'Your Redditi return dates'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Paga saldo e primo acconto con l’F24 entro la prima data e invia la dichiarazione online entro la data indicata.', 'Pay the balance and first instalment by F24 by the first date and file the return online by the date shown.'), lien: [T(l, 'Cosa scrivere nell’F24 →', 'What to write on the F24 →'), pagina(l, 'modello-f24', 'f24-payment-form')] },
   exemple: (v) => T(l, `Esempio: ${eur(v.importo, l)} tra saldo e primo acconto nel ${v.anno}`, `Example: ${eur(v.importo, l)} of balance and first instalment in ${v.anno}`),
   inputs: [
     { id: 'importo', label: T(l, 'Saldo + primo acconto da versare a giugno', 'Balance + first instalment due in June'), def: 5000, unit: '€', max: 100000000 },

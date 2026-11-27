@@ -1,4 +1,4 @@
-import { T, data, EX, meseNome, type L } from './_kit';
+import { T, data, EX, meseNome, type L, pagina } from './_kit';
 import { isoDe, proroga, scadenzaMese } from '../engine';
 import type { MiniSpec } from '../mini-types';
 /** Modello F24 : code tributo, année de référence, échéance. Codes relus le 2026-11-26 : 4001, 4033, 4034, 1792, 1790, 1791 (istruzioni Redditi PF 2026, fasc. 1 §7), 1040 et 6099 (pages « come e quando si versa » de l'Agenzia). À relire chaque année. */
@@ -15,6 +15,7 @@ const VOCI = [
 export default (l: L): MiniSpec => ({
   title: T(l, 'Cosa scrivere nell’F24', 'What to write on the F24'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Compila la sezione Erario con questo codice e l’anno indicato, poi paga l’F24 entro la scadenza.', 'Fill in the Erario section with this code and the year shown, then pay the F24 by the due date.'), lien: [T(l, 'Come posso pagare il mio F24 →', 'How I can pay my F24 →'), pagina(l, 'pagare-f24-online', 'pay-f24-online')] },
   exemple: (v) => T(l, `Esempio: «${VOCI[v.voce - 1].it}» nel ${v.anno}`, `Example: “${VOCI[v.voce - 1].en}” in ${v.anno}`),
   inputs: [
     { id: 'voce', label: T(l, 'Cosa paghi?', 'What are you paying?'), def: 1, options: VOCI.map((x, i) => ({ value: String(i + 1), label: T(l, x.it, x.en) })) },

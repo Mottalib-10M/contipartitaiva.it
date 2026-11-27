@@ -1,12 +1,13 @@
 import { termine30 } from '../engine';
-import { T, data, EX, giornoFeld, meseFeld, annoFeld, annoDe, isoDa, siNo, type L } from './_kit';
+import { T, data, EX, giornoFeld, meseFeld, annoFeld, annoDe, isoDa, siNo, type L, pagina } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Apertura : dichiarazione di inizio attività entro 30 giorni (art. 35 DPR 633/72). */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Entro quando aprire la partita IVA', 'Deadline to open your VAT number'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Compila il modello AA9/12 sul sito dell’Agenzia delle Entrate (o con un intermediario) entro questa data; se sei artigiano o commerciante, invia invece la Comunicazione unica al Registro imprese.', 'File form AA9/12 on the Revenue Agency website (or through an intermediary) by this date; craftsmen and traders send the Comunicazione unica to the Business Register instead.'), lien: [T(l, 'Devo iscrivermi alla Gestione separata? →', 'Do I have to join the separate scheme? →'), pagina(l, 'iscrizione-gestione-separata', 'inps-separate-scheme-registration')] },
   exemple: (v) => T(l, `Esempio: primo lavoro il ${data(isoDa(v), l)}`, `Example: first job on ${data(isoDa(v), l)}`),
-  inputs: [giornoFeld(l, 10, T(l, 'Giorno di inizio dell’attività', 'Day the activity starts')), meseFeld(l, EX.meseApertura), { id: 'impresa', label: T(l, 'Sei artigiano o commerciante?', 'Are you a craftsman or trader?'), def: 0, options: siNo(l) }, annoFeld(l)],
+  inputs: [{ ...giornoFeld(l, 10, T(l, 'Giorno di inizio dell’attività', 'Day the activity starts')), dateExemple: { joursAvant: 0, partie: 'j' } }, { ...meseFeld(l, EX.meseApertura), dateExemple: { joursAvant: 0, partie: 'm' } }, { id: 'impresa', label: T(l, 'Sei artigiano o commerciante?', 'Are you a craftsman or trader?'), def: 0, options: siNo(l) }, { ...annoFeld(l), dateExemple: { joursAvant: 0, partie: 'a' } }],
   run: (v) => {
     const inizio = isoDa(v);
     const fine = termine30(inizio, annoDe(v));

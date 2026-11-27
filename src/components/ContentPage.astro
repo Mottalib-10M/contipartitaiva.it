@@ -8,6 +8,8 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import Exemple from './Exemple.astro';
+import { sezioni } from '../lib/sezioni-esempio';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -66,6 +68,6 @@ const pageOutil = (kind: string) => (kind === 'adempimenti' ? 'home' : PAGES.fin
   </article>
   {/* Trame 2026-11-26 (§5) : à l'écran le titre, la réponse et l'outil ; l'explication et les tableaux, repliés. */}
   <Fragment slot="fond">
-    {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <p class="mini-bloc"><a href={route(pageOutil(p), lang)} class="font-semibold text-accent-700 underline">{getSpec(p, lang).title} →</a></p>)}
+    {parts.map((p, i) => i % 2 === 0 ? sezioni(p).map((z) => z.titre ? <Exemple lang={lang} titre={z.titre} kind={page.mini}><Fragment set:html={z.html} /></Exemple> : <Fragment set:html={z.html} />) : <p class="mini-bloc"><a href={route(pageOutil(p), lang)} class="font-semibold text-accent-700 underline">{getSpec(p, lang).title} →</a></p>)}
   </Fragment>
 </PageLayout>

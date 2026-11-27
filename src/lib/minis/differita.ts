@@ -5,8 +5,9 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Entro quando la fattura differita del mese', 'Deadline for the month’s deferred invoice'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Emetti la fattura differita con i riferimenti dei DDT entro questa data e mettine l’IVA nella liquidazione del mese delle consegne.', 'Issue the deferred invoice, quoting the delivery notes, by this date, and put its VAT in the return for the month of the deliveries.') },
   exemple: (v) => T(l, `Esempio: consegne di ${meseNome(v.mese, l)}`, `Example: deliveries in ${meseNome(v.mese, l)}`),
-  inputs: [meseFeld(l, EX.meseOperazione, T(l, 'Mese delle consegne o dei servizi', 'Month of the deliveries or services')), annoFeld(l)],
+  inputs: [{ ...meseFeld(l, EX.meseOperazione, T(l, 'Mese delle consegne o dei servizi', 'Month of the deliveries or services')), dateExemple: { joursAvant: 0, partie: 'm' } }, { ...annoFeld(l), dateExemple: { joursAvant: 0, partie: 'a' } }],
   run: (v) => {
     const a = annoDe(v), m = Math.round(v.mese);
     const t = terminiFattura(isoDe(a, m, 1), 'differita', a);

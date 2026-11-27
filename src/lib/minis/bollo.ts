@@ -1,10 +1,11 @@
 import { bolloTrimestri, J } from '../engine';
-import { T, eur, data, EX, annoFeld, annoDe, type L } from './_kit';
+import { T, eur, data, EX, annoFeld, annoDe, type L, pagina } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Bollo virtuale sur e-fatture : montant et échéance par trimestre. */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Calcola il bollo delle fatture e la scadenza', 'Work out the stamp duty on your invoices and its due date'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Paga il bollo di ogni trimestre con l’F24 entro la data indicata, con il codice tributo della riga.', 'Pay each quarter’s stamp duty by F24 by the date shown, with the tax code on that line.'), lien: [T(l, 'Cosa scrivere nell’F24 →', 'What to write on the F24 →'), pagina(l, 'modello-f24', 'f24-payment-form')] },
   exemple: (v) => T(l, `Esempio: ${v.q1} fatture senza IVA oltre ${eur(J(2026).bollo.soglia, l)} per trimestre`, `Example: ${v.q1} invoices without VAT over ${eur(J(2026).bollo.soglia, l)} per quarter`),
   inputs: [
     { id: 'q1', label: T(l, `Fatture senza IVA oltre ${eur(J(2026).bollo.soglia, l)}, 1° trimestre`, `Invoices without VAT over ${eur(J(2026).bollo.soglia, l)}, Q1`), def: EX.fattureSenzaIva, max: 100000 },

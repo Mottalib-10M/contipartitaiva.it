@@ -1,10 +1,11 @@
 import { acconti, J } from '../engine';
-import { T, eur, data, EX, siNo, annoFeld, annoDe, type L } from './_kit';
+import { T, eur, data, EX, siNo, annoFeld, annoDe, type L, pagina } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Acconti di giugno e novembre (TU versamenti art. 72). */
 export default (l: L): MiniSpec => ({
   title: T(l, 'Calcola gli acconti di giugno e novembre', 'Work out your June and November instalments'),
   cta: T(l, 'Vedi tutti i tuoi adempimenti', 'See all your obligations'),
+  ensuite: { texte: T(l, 'Versa gli acconti con l’F24 entro le date indicate: codice 4033 per il primo, 4034 per il secondo.', 'Pay the instalments by F24 by the dates shown: code 4033 for the first, 4034 for the second.'), lien: [T(l, 'Cosa scrivere nell’F24 →', 'What to write on the F24 →'), pagina(l, 'modello-f24', 'f24-payment-form')] },
   exemple: (v) => T(l, `Esempio: imposta dell’anno scorso di ${eur(v.imposta, l)}`, `Example: last year’s tax of ${eur(v.imposta, l)}`),
   inputs: [
     { id: 'imposta', label: T(l, 'Imposta dell’anno scorso (rigo «differenza» della dichiarazione)', 'Last year’s tax (the “differenza” line of the return)'), def: EX.imposta, unit: '€', max: 10000000 },
