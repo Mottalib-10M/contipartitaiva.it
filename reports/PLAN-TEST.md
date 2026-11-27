@@ -9,22 +9,22 @@
 - `--site=contipartitaiva.it`
 - L'accueil est `/it/` (la racine `/` redirige).
 
-## Gestes de capture
+## Gestes de capture (mis à jour le 2026-11-27, correctif D)
 - Champs de montant : `taper=#outil-<mini>-<champ>=<valeur>` (ex. `taper=#outil-costi-ricavi=54000`).
-- Choix Oui/No et listes : ce sont des `<select>`, donc `choisir=#outil-<mini>-<champ>=<valeur>` (`0` = No, `1` = Sì).
-- Seul le choix du régime, sur l'accueil, est en boutons : `cliquer=[data-boutons] button:nth-of-type(1)` (Ordinario) ou `:nth-of-type(2)` (Forfettario). Tant qu'aucun bouton n'est choisi, l'accueil affiche « Scegli il regime » à la place du résultat : c'est voulu.
-- Replis à ouvrir pour les captures « -replis » : « Cambia gli altri dati », « Dettagli », « Fonti », « Leggi la spiegazione completa », les questions fréquentes.
+- Choix Oui/No et listes de 5 options au plus : ce sont maintenant des BOUTONS `[data-boutons] [data-choix="<valeur>"]` (`0` = No, `1` = Sì), plus des `<select>`. Ex. `cliquer=[data-choix="1"]` sur la page Gestione separata (un seul groupe de boutons visible).
+- Accueil : le régime est en boutons (`[data-choix="1"]` = Ordinario, `"2"` = Forfettario). Tant qu'aucun n'est choisi, « Scegli il regime » remplace le résultat.
+- Replis à ouvrir : « Cambia gli altri dati del calcolo », « Dettagli », « Fonti », « Esempio » (exemple de Luca, replié dès la 1re saisie), les questions fréquentes.
 
-## Commande
+## Commande (tour 02)
 ```
 bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
-  ~/Documents/GitHub/a-publier/Mottalib-10M/contipartitaiva.it 6521 \
-  ~/Documents/GitHub/a-publier/Mottalib-10M/contipartitaiva.it/reports/test-naif-AAAA-MM-JJ/captures \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/contipartitaiva.it auto \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/contipartitaiva.it/reports/test-naif-2026-11-27-tour02/captures \
   --langue=it-IT --site=contipartitaiva.it \
   /it/ /it/costi-partita-iva/ /it/prestazione-occasionale/ /it/gestione-separata-inps/ /it/ritenuta-d-acconto/ /it/tasse-partita-iva/ \
-  --neuf '/it/|cliquer=[data-boutons] button:nth-of-type(1)' '/it/costi-partita-iva/|taper=#outil-costi-ricavi=54000|taper=#outil-costi-spese=9000' \
+  --neuf '/it/|cliquer=[data-choix="1"]' '/it/costi-partita-iva/|taper=#outil-costi-ricavi=54000|taper=#outil-costi-spese=9000' \
   --neuf '/it/prestazione-occasionale/|taper=#outil-occasionale-ricevuta=800|taper=#outil-occasionale-prima=4600' \
-  --neuf '/it/gestione-separata-inps/|taper=#outil-gs-reddito=14000|choisir=#outil-gs-altra=1'
+  --neuf '/it/gestione-separata-inps/|taper=#outil-gs-reddito=14000|cliquer=[data-choix="1"]'
 ```
 
 ## Un cas par persona
