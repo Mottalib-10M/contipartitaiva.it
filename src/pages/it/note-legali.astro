@@ -24,8 +24,10 @@ const lang = 'it';
     <h2>Proprietà intellettuale</h2>
     <p>Testi, grafica e codice sono protetti e restano dell’editore; le brevi citazioni sono ammesse con link alla pagina originale.</p>
     <h2>Inserire il calcolatore</h2><p>Il calcolatore si può inserire gratis con un iframe, lasciando visibile il link: vedi la <a href={route('widget', lang)}>pagina widget</a>.</p>
+    {/* gen-legal-pages:terms */}
     <h2>Dati personali e cookie</h2>
-    {GA4_ID ? (<p>Ciò che scrivi nei calcolatori resta nel tuo browser. Il sito usa i cookie di misurazione di Google Analytics, senza pubblicità{CLARITY_ID && '; la stabilità è controllata con Microsoft Clarity, senza cookie'}. Dettagli: <a href={route('privacy', lang)}>privacy</a> e <a href={route('cookies', lang)}>cookie</a>.</p>) : (<p>Ciò che scrivi nei calcolatori resta nel tuo browser e il sito non imposta cookie{CLARITY_ID && '; la stabilità è controllata con Microsoft Clarity, senza cookie'}. Dettagli: <a href={route('privacy', lang)}>privacy</a>.</p>)}
+    {GA4_ID ? (<p>Ciò che inserite nei calcolatori resta nel vostro browser. Il sito installa cookie di misurazione del pubblico di Google Analytics (<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 13 mesi al massimo), senza pubblicità{CLARITY_ID && '; la stabilità delle pagine è monitorata con Microsoft Clarity, senza cookie'}. Dettagli, base giuridica e come opporvi: <a href={route('privacy', lang)}>informativa sulla privacy</a> e pagina <a href={route('cookies', lang)}>cookie</a>.</p>) : (<p>Ciò che inserite nei calcolatori resta nel vostro browser e il sito non installa alcun cookie{CLARITY_ID && '; la stabilità delle pagine è monitorata in forma anonima con Microsoft Clarity, senza cookie'}. Vedere l’<a href={route('privacy', lang)}>informativa sulla privacy</a> e la pagina <a href={route('cookies', lang)}>cookie</a>.</p>)}
+    {/* /gen-legal-pages:terms */}
     <h2>Segnalazioni</h2><p>Contenuti illeciti: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, indicando l’indirizzo della pagina e il motivo.</p>
     <p>Aggiornamento: {LAST_UPDATED}.</p>
   </div>
