@@ -8,7 +8,7 @@ import { P } from '../../lib/engine';
 const lang = 'it';
 ---
 <PageLayout title="Conti Partita IVA: chi c’è dietro questi calcolatori fiscali" description="Chi pubblica Conti Partita IVA, da dove vengono le cifre (Gazzetta Ufficiale, INPS, Agenzia delle Entrate), cosa non siamo e come segnalare un errore." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Chi siamo', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Chi siamo' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Chi siamo</h1></header>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Chi siamo</h1></header></div>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Conti Partita IVA è pubblicato da {AUTHOR_NAME}, editore indipendente con sede in Francia. Risponde alle domande che chi ha la partita IVA si fa ogni mese: quanto va all’INPS, quanto trattiene il cliente, quanto bollo pagare e quando, quale codice scrivere nell’F24.</p>

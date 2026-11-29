@@ -20,7 +20,7 @@ const h1 = it ? 'Metodo e fonti' : 'Method and sources';
 const src = Object.values(P.sources);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1></header></div>
   <div class="prose prose-slate max-w-none">
   {it ? (<>
     <p>Questo è il metodo con cui lavoriamo e le fonti da cui partiamo. Ogni valore applicato dai calcolatori sta in un solo file di parametri, con la sua fonte, letto il {d(P.retrieved_at)}. Il testo delle pagine non contiene cifre scritte a mano: le prende dallo stesso file, così pagina e calcolatore non possono divergere.</p>

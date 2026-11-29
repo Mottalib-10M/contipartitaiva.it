@@ -10,8 +10,8 @@ const description = GA4_ID ? 'Cookie di misurazione del pubblico di Google Analy
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
      les marqueurs site:debut et site:fin. */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Cookie' }]} showAuthor={false}>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Cookie</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Cookie</h1>
     {GA4_ID ? (<>
     <p>Il sito installa cookie di misurazione del pubblico di Google Analytics, e solo quelli: nessun cookie pubblicitario, nessun cookie di social network. I dettagli dei trattamenti sono nell’<a href={route('privacy', lang)}>informativa sulla privacy</a>.</p>
     <h2>Cookie installati</h2>

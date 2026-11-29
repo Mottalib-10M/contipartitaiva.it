@@ -8,7 +8,7 @@ import { P } from '../../lib/engine';
 const lang = 'en';
 ---
 <PageLayout title="Conti Partita IVA: who is behind these freelance calculators" description="Who publishes Conti Partita IVA, where our Italian VAT number figures come from (Gazzetta Ufficiale, INPS, Revenue Agency), what we are not, reporting errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Conti Partita IVA</h1></header>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">About Conti Partita IVA</h1></header></div>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Conti Partita IVA is published by {AUTHOR_NAME}, an independent publisher based in France. It answers the questions a self-employed person with an Italian VAT number (partita IVA) meets every month: how much goes to INPS, how much the client withholds, what stamp duty is due and by when, which code goes on the F24.</p>

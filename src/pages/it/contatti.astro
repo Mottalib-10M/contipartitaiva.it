@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'it';
 ---
 <PageLayout title="Contatti di Conti Partita IVA: errori, metodo e widget" description="Scrivi all’editore di Conti Partita IVA per segnalare un valore cambiato, una regola riassunta male o una domanda sul metodo, oppure per inserire il calcolatore nel tuo sito." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contatti' }]} showAuthor={false}>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Contatti</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Contatti</h1>
     <p>Un solo indirizzo, letto ogni settimana: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Non siamo l’Agenzia delle Entrate, l’INPS né uno studio: le domande sulla tua dichiarazione o su una lettera ricevuta vanno all’Agenzia, all’INPS o al tuo commercialista.</p>
     <h2>Segnalare un errore</h2>
     <p>Indica il valore e il testo che è cambiato, oppure manda il link del calcolatore, che contiene solo i tuoi dati inseriti. Non mandare dichiarazioni, codici fiscali o certificati. La procedura è nella <a href={route('editorial', lang)}>politica editoriale</a>.</p>
