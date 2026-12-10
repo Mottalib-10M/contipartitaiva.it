@@ -1,0 +1,20 @@
+[
+  {
+    "page": "/it/gestione-separata-inps/",
+    "chiffre": "Aliquote, minimale e massimale Gestione separata 2027 (params 2027 gs, pubblicato:false)",
+    "source": "Circolare INPS annuale Gestione separata, inps.it",
+    "relireLe": "2027-02-10"
+  },
+  {
+    "page": "/it/partita-iva-e-lavoro-dipendente/",
+    "chiffre": "Soglia redditi di lavoro dipendente per il forfettario 2027 (30.000 € oggi, 35.000 € nel DDL bilancio 2027 art. 9 c. 3)",
+    "source": "Legge di bilancio 2027, Gazzetta Ufficiale",
+    "relireLe": "2027-01-05"
+  },
+  {
+    "page": "/it/reverse-charge/",
+    "chiffre": "Reverse charge telefoni e tablet, fino al 31/12/2026 (DPR 633/1972 art. 17 c. 8): proroga o fine",
+    "source": "DPR 633/1972 art. 17 / testo unico IVA, normattiva",
+    "relireLe": "2027-01-05"
+  }
+]
