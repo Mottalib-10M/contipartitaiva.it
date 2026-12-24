@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'importo', label: T(l, 'Saldo + primo acconto da versare a giugno', 'Balance + first instalment due in June'), def: 5000, unit: '€', max: 100000000 },
     { id: 'rate', label: T(l, 'In quante rate?', 'How many instalments?'), def: 1, max: 7 },
-    { id: 'anno', label: T(l, 'Anno in cui presenti la dichiarazione', 'Year you file the return'), def: 2026, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
+    { id: 'anno', label: T(l, 'Anno in cui presenti la dichiarazione', 'Year you file the return'), def: 2026, dateExemple: { joursAvant: 0, partie: 'a' }, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
   ],
   run: (v) => {
     const a = v.anno === 2027 ? 2027 : 2026;

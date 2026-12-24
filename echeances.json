@@ -19,7 +19,7 @@
   },
   {
     "page": "/it/",
-    "chiffre": "Accueil (it, en) : dates IVA écrites au présent (saldo, déclaration, acompte) : passer à l'année suivante ; calendrier 2027 des impôts",
+    "chiffre": "Accueil (it, en) : dates IVA écrites au présent (saldo, déclaration, acompte) : passer à l'année suivante ; calendrier 2027 des impôts ; outils : les listes d'années s'arrêtent à 2027 (F24, Redditi, délais de facture prennent l'année du jour : ajouter 2028 aux options et aux paramètres)",
     "source": "DPR 322/1998 art. 8, testo unico IVA (D.Lgs. 10/2026) ; Agenzia delle Entrate, dichiarazione IVA",
     "relireLe": "2028-01-02"
   }

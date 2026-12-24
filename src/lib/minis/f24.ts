@@ -20,7 +20,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'voce', label: T(l, 'Cosa paghi?', 'What are you paying?'), def: 1, options: VOCI.map((x, i) => ({ value: String(i + 1), label: T(l, x.it, x.en) })) },
     { id: 'mese', label: T(l, 'Mese in cui hai pagato il professionista', 'Month you paid the professional'), def: EX.meseOperazione, options: Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: meseNome(i + 1, l) })), showIf: (v) => v.voce === 7 },
-    { id: 'anno', label: T(l, 'Anno del pagamento', 'Year of payment'), def: 2026, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
+    { id: 'anno', label: T(l, 'Anno del pagamento', 'Year of payment'), def: 2026, dateExemple: { joursAvant: 0, partie: 'a' }, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
   ],
   run: (v) => {
     const x = VOCI[Math.min(VOCI.length, Math.max(1, Math.round(v.voce))) - 1];

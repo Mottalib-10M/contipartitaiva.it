@@ -124,6 +124,12 @@ describe('3. l’exemple ne reste pas figé', () => {
     const m = src('lib/mini-etat.ts');
     expect(m.slice(m.indexOf('useEffect('), m.indexOf('}, [spec]'))).toContain('dateDuJour(i)');
   });
+  it('(d bis) F24 et Redditi : l’année proposée est celle du jour de la visite (2026 le 31 décembre, 2027 le 1er janvier)', () => {
+    for (const fichier of ['lib/minis/f24.ts', 'lib/minis/redditi.ts']) expect(src(fichier)).toMatch(/id: 'anno'[^}]*dateExemple: \{ joursAvant: 0, partie: 'a' \}/);
+    const anno: MiniInput = { id: 'anno', label: 'Anno', def: 2026, dateExemple: { joursAvant: 0, partie: 'a' } };
+    expect(dateDuJour(anno, new Date(2026, 11, 31))).toBe(2026);
+    expect(dateDuJour(anno, new Date(2027, 0, 1))).toBe(2027);
+  });
   it('(e) valeurs venues de l’adresse : la phrase fixe d’exemple n’est plus dite (elle contredirait l’écran)', () => {
     expect(supposeAffiche(undefined, 'Example for a £180,000 mortgage', {}, true)).toBeUndefined();
     expect(supposeAffiche('Example for Texas', undefined, {}, true)).toBeUndefined();
